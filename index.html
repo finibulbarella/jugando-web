@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jugando · hay juego en el camino</title>
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="css/mapa.css">
+<link rel="stylesheet" href="css/web.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="forma-ingenio" viewBox="0 0 48 48"><path d="M24 6v36M6 24h36M11.3 11.3l25.4 25.4M36.7 11.3 11.3 36.7" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/></symbol>
+  <symbol id="forma-exploracion" viewBox="0 0 48 48"><path d="M24 9 42 39H6Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></symbol>
+  <symbol id="forma-sensorial" viewBox="0 0 48 48"><path d="M24 25c0-3 5-3 5 1 0 6-11 7-11-2 0-11 18-12 18 2 0 17-29 18-29-2 0-23 28-24 34-9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></symbol>
+  <symbol id="forma-fisico" viewBox="0 0 48 48"><path d="M5 30c5-14 12-14 17-5s13 10 21-6" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/></symbol>
+  <filter id="crayon" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="grano"/>
+    <feDisplacementMap in="SourceGraphic" in2="grano" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="nav">
+  <a class="nav__logo" href="#inicio"><img src="assets/img/logo.svg" alt="jugando, inicio" width="300" height="106"></a>
+  <nav class="nav__links" id="menu" aria-label="Secciones"><a href="#juegos">Los juegos</a><a href="#colores">Los colores</a><a href="#juego">El juego</a><a href="#acompanar">Acompañar</a><a href="#proyecto">El proyecto</a><a href="#app">La app</a></nav>
+  <a class="nav__app" href="#app">Descargá la app</a>
+  <button type="button" class="nav__menu" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9c7-2 15 1 22-1M5 17c8 1 14-2 22 0M5 25c7-2 15 1 22-1" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="portada__tag"><p class="portada__tag-t">Entender para acompañar</p></div>
+  <h1>
+    <span>Cada <span class="apoyo">paso<img class="portada__rayitas" src="assets/rec/rayitas.webp" alt="" aria-hidden="true"></span></span>
+    <span class="con-bicho">una <span class="marca" style="--trazo:var(--rosa)">nueva<svg class="trazo trazo--sub" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C62 9 140 8 204 11C240 12 270 10 295 7"/></svg></span></span>
+    <span>oportunidad</span>
+    <span>para <span class="marca dibujo" style="--trazo:var(--rosa)">jugar.<svg class="trazo trazo--circulo" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M214 22C150 4 66 10 30 40C-4 70 20 112 92 124C170 137 268 118 286 78C302 42 252 14 176 14C140 14 104 20 84 30"/></svg></span></span>
+  </h1>
+  <div class="portada__baja">
+    <p class="portada__frase">Volver a casa también puede incluir un salto.</p>
+    <p class="portada__lema">Ideas y recursos para madres, padres y adultos que acompañan el juego de los chicos en la ciudad.</p>
+  </div>
+  <div class="portada__bicho">
+    <img src="assets/rec/rosa-largo.webp" alt="">
+    <p class="mano">Vení a jugar</p>
+  </div>
+</section>
+
+<div class="banda" aria-hidden="true"><div class="banda__pista"><img class="banda__icono" src="assets/rec/rosa-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-banana.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/violeta-patas.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/amarillo-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-jugando.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/celeste-largo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/rosa-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-banana.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/violeta-patas.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/amarillo-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-jugando.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/celeste-largo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/rosa-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-banana.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/violeta-patas.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/amarillo-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-jugando.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/celeste-largo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/rosa-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-banana.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/violeta-patas.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/amarillo-redondo.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/naranja-jugando.webp" alt="" loading="lazy"><img class="banda__icono" src="assets/rec/celeste-largo.webp" alt="" loading="lazy"></div></div>
+
+<section class="juegos" id="juegos">
+  <div class="juegos__primera">
+  <div class="encabezado">
+    <h2><span>18 juegos</span> <span>en el camino</span></h2>
+    <p class="bajada">Están en las fachadas de los recorridos de todos los días. Cada uno invita a jugar de una forma distinta y aporta algo diferente al desarrollo.</p>
+    <div class="parada">
+      <img class="parada__bicho" src="assets/rec/naranja-jugando.webp" alt="" aria-hidden="true" loading="lazy">
+      <p class="mano">Una pequeña parada,<br>muchas formas de jugar.</p>
+      <img class="parada__rayitas" src="assets/rec/rayitas.webp" alt="" aria-hidden="true" loading="lazy">
+    </div>
+    <p class="sobre">4 tipologías de juego</p>
+    <h3 class="sub">Cada juego tiene su forma y su color</h3>
+  </div>
+  <div class="tipos"><article class="tipo exploracion">
+  <h3><button type="button" class="tipo__boton" aria-expanded="false" aria-controls="tipo-exploracion">
+    <img class="tipo__forma" src="assets/fig/forma-exploracion.webp" alt="" loading="lazy"><span class="tipo__nombre">Exploración</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+  <div class="tipo__cuerpo" id="tipo-exploracion" hidden>
+    <p class="tipo__lema">Girar, transformar y explorar</p>
+    <p>Juegos para girar, deslizar y descubrir.</p>
+    <ul class="tipo__juegos"><li><button type="button" class="nombre-juego" data-juego="va-y-viene">Va y viene</button></li><li><button type="button" class="nombre-juego" data-juego="dalo-vuelta">Dalo vuelta</button></li><li><button type="button" class="nombre-juego" data-juego="gira-gira">Gira gira</button></li><li><button type="button" class="nombre-juego" data-juego="banco-loco">Banco loco</button></li><li><button type="button" class="nombre-juego" data-juego="dale-color">Dale color</button></li><li><button type="button" class="nombre-juego" data-juego="vuelta-y-vuelta">Vuelta y vuelta</button></li><li><button type="button" class="nombre-juego" data-juego="por-aca-pasa">Por acá pasa</button></li></ul>
+  </div>
+</article><article class="tipo fisico">
+  <h3><button type="button" class="tipo__boton" aria-expanded="false" aria-controls="tipo-fisico">
+    <img class="tipo__forma" src="assets/fig/forma-fisico.webp" alt="" loading="lazy"><span class="tipo__nombre">Físico</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+  <div class="tipo__cuerpo" id="tipo-fisico" hidden>
+    <p class="tipo__lema">Trepar, saltar y moverse por la vereda</p>
+    <p>Juegos para trepar, saltar y hacer equilibrio.</p>
+    <ul class="tipo__juegos"><li><button type="button" class="nombre-juego" data-juego="a-ver-si-llego">A ver si llego</button></li><li><button type="button" class="nombre-juego" data-juego="paso-a-paso">Paso a paso</button></li><li><button type="button" class="nombre-juego" data-juego="segui">Seguí que llegás</button></li><li><button type="button" class="nombre-juego" data-juego="trepa-trepa">Trepa trepa</button></li><li><button type="button" class="nombre-juego" data-juego="arriba-y-abajo">Arriba y abajo</button></li><li><button type="button" class="nombre-juego" data-juego="paso-a-nivel">Paso a nivel</button></li></ul>
+  </div>
+</article><article class="tipo ingenio">
+  <h3><button type="button" class="tipo__boton" aria-expanded="false" aria-controls="tipo-ingenio">
+    <img class="tipo__forma" src="assets/fig/forma-ingenio.webp" alt="" loading="lazy"><span class="tipo__nombre">Ingenio</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+  <div class="tipo__cuerpo" id="tipo-ingenio" hidden>
+    <p class="tipo__lema">Pensar, combinar y descubrir</p>
+    <p>Juegos para relacionar, combinar y pensar.</p>
+    <ul class="tipo__juegos"><li><button type="button" class="nombre-juego" data-juego="donde-esta">¿Dónde está?</button></li><li><button type="button" class="nombre-juego" data-juego="ta-te-tu">Ta te tú</button></li></ul>
+  </div>
+</article><article class="tipo sensorial">
+  <h3><button type="button" class="tipo__boton" aria-expanded="false" aria-controls="tipo-sensorial">
+    <img class="tipo__forma" src="assets/fig/forma-sensorial.webp" alt="" loading="lazy"><span class="tipo__nombre">Sensorial</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+  <div class="tipo__cuerpo" id="tipo-sensorial" hidden>
+    <p class="tipo__lema">Escuchar, tocar y descubrir sonidos</p>
+    <p>Juegos para escuchar, tocar y mirar.</p>
+    <ul class="tipo__juegos"><li><button type="button" class="nombre-juego" data-juego="me-escuchas">¿Me escuchás?</button></li><li><button type="button" class="nombre-juego" data-juego="toca-toca">Toca toca</button></li><li><button type="button" class="nombre-juego" data-juego="que-ves">¿Qué ves?</button></li></ul>
+  </div>
+</article></div>
+  </div>
+  <div class="barrio-marco" id="barrio-marco">
+<div id="barrio">
+  <canvas id="mapa" tabindex="0" role="img" aria-label="Cuatro manzanas en 3D, una por categoría, con los juegos en las veredas. Con el teclado: flechas para moverte, Enter para mover las piezas."></canvas>
+  <svg id="hilos" aria-hidden="true"></svg>
+  <div id="carteles"></div>
+
+  <h3 class="solo-lectura">Los juegos en el barrio</h3>
+  <nav id="barra" class="barra" aria-label="Moverte por el barrio">
+    <button id="izq" class="flecha flecha--izq" type="button" aria-label="Moverte a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="manzanas">
+      <button type="button" class="exploracion" data-b="exploracion" aria-pressed="false" aria-label="Manzana de Exploración" title="Exploración"><img src="assets/fig/frente-exploracion.webp" alt=""></button>
+      <button type="button" class="fisico" data-b="fisico" aria-pressed="false" aria-label="Manzana de Físico" title="Físico"><img src="assets/fig/frente-fisico.webp" alt=""></button>
+      <button type="button" class="ingenio" data-b="ingenio" aria-pressed="false" aria-label="Manzana de Ingenio" title="Ingenio"><img src="assets/fig/frente-ingenio.webp" alt=""></button>
+      <button type="button" class="sensorial" data-b="sensorial" aria-pressed="false" aria-label="Manzana de Sensorial" title="Sensorial"><img src="assets/fig/frente-sensorial.webp" alt=""></button>
+    </div>
+    <button id="todo" class="boton todo" type="button" aria-pressed="true">Ver todo</button>
+    <button id="der" class="flecha flecha--der" type="button" aria-label="Moverte a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+
+  <aside id="ficha" class="ficha" aria-labelledby="ficha-nombre" hidden>
+    <button type="button" class="ficha__cerrar" aria-label="Cerrar la ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6 19 18M18 5 6 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+    <div class="ficha__rueda">
+      <img class="ficha__tipo" alt="">
+      <h3 id="ficha-nombre"></h3>
+      <p class="ficha__como"></p>
+      <figure class="ficha__foto"><img class="ficha__render" alt=""></figure>
+      <h4>¿Qué aporta?</h4>
+      <p class="ficha__aporta"></p>
+      <dl>
+        <div><dt>Participación</dt><dd data-d="juntos"></dd></div>
+        <div><dt>Dinámica</dt><dd data-d="dinamica"></dd></div>
+        <div><dt>Estructura</dt><dd data-d="estructura"></dd></div>
+      </dl>
+    </div>
+  </aside>
+
+  <p id="estado" class="estado">Armando el barrio…</p>
+</div>
+  </div>
+</section>
+
+<section class="colores" id="colores">
+  <div class="encabezado">
+    <p class="sobre">Los colores</p>
+    <h2><span>El color</span> <span>también <span class="marca marca--zig" style="--trazo:var(--celeste)">juega<svg class="trazo trazo--zig" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21L34 8L63 22L93 8L121 22L151 8L181 22L210 8L238 22L268 8L296 19"/></svg></span></span></h2>
+    <p class="bajada">Los colores influyen en cómo los chicos perciben un espacio y en cómo se sienten en él. Elegimos una paleta pop, con colores brillantes y saturados, equilibrada con un azul profundo y un crema cálido que dan descanso a la vista.</p>
+    <div class="dicho dicho--colores"><img src="assets/rec/celeste-largo.webp" alt="" loading="lazy"><p class="mano">Mirá. Probá. Inventá.</p></div>
+    <h3 class="sub">Qué transmite cada color</h3>
+    <p class="chico">Cada tipo de juego tiene su color y su forma, para reconocerlo en la calle, en la app y en la web.</p>
+  </div>
+  <div class="paleta"><button type="button" class="color color--rosa" aria-expanded="false" aria-controls="color-panel" data-color="rosa" data-hex="#FF004F">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 6C78 4 96 24 94 50C93 77 74 96 47 94C20 92 4 74 6 47C8 22 27 8 52 6Z"/></svg><span class="color__nombre">Rosa fuerte</span>
+  <template><p class="color__corto">Energía, entusiasmo y emoción.</p><p>Se atribuye a un estado energético, de intensidad. Es recomendable utilizarlo en juegos que requieran actividad física.</p></template></button><button type="button" class="color color--amarillo" aria-expanded="false" aria-controls="color-panel" data-color="amarillo" data-hex="#FFC721">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48 5C74 7 95 20 96 46C97 70 82 93 55 95C28 97 7 80 5 55C3 29 23 3 48 5Z"/></svg><span class="color__nombre">Amarillo</span>
+  <template><p class="color__corto">Alegría, optimismo y movimiento.</p><p>Transmite alegría y vitalidad. Mejora la concentración en los pequeños. Relaciona a los niños con la extroversión y la alta capacidad de socialización.</p></template></button><button type="button" class="color color--naranja" aria-expanded="false" aria-controls="color-panel" data-color="naranja" data-hex="#FF3D00">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M55 7C80 11 93 30 93 54C93 79 70 96 45 93C19 90 3 68 7 43C11 20 32 3 55 7Z"/></svg><span class="color__nombre">Naranja</span>
+  <template><p class="color__corto">Curiosidad, creatividad y sociabilidad.</p><p>Mejora las habilidades comunicativas, se asocia a la impulsividad y a la gran necesidad de interactuar con los demás.</p></template></button><button type="button" class="color color--violeta" aria-expanded="false" aria-controls="color-panel" data-color="violeta" data-hex="#6E44FF">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 6C78 4 96 24 94 50C93 77 74 96 47 94C20 92 4 74 6 47C8 22 27 8 52 6Z"/></svg><span class="color__nombre">Violeta</span>
+  <template><p class="color__corto">Imaginación y fantasía.</p><p>Potencia el sentido de la intuición. Fomenta el pensamiento artístico, el juego simbólico y la expresión de ideas originales.</p></template></button><button type="button" class="color color--celeste" aria-expanded="false" aria-controls="color-panel" data-color="celeste" data-hex="#00C4FF">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48 5C74 7 95 20 96 46C97 70 82 93 55 95C28 97 7 80 5 55C3 29 23 3 48 5Z"/></svg><span class="color__nombre">Celeste</span>
+  <template><p class="color__corto">Calma, concentración y confianza.</p><p>Ayuda a los niños a centrar la atención.<br>Juegos de ingenio: pensar, combinar, resolver.</p></template></button><button type="button" class="color color--azul" aria-expanded="false" aria-controls="color-panel" data-color="azul" data-hex="#003E55">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M55 7C80 11 93 30 93 54C93 79 70 96 45 93C19 90 3 68 7 43C11 20 32 3 55 7Z"/></svg><span class="color__nombre">Azul profundo</span>
+  <template><p class="color__corto">Estabilidad y seguridad.</p><p>Es un color que está asociado a una sensación de serenidad, control y relajación. Potencia el talento y estimula la creatividad.</p></template></button><button type="button" class="color color--crema" aria-expanded="false" aria-controls="color-panel" data-color="crema" data-hex="#FEF7EC">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 6C78 4 96 24 94 50C93 77 74 96 47 94C20 92 4 74 6 47C8 22 27 8 52 6Z"/></svg><span class="color__nombre">Crema</span>
+  <template><p class="color__corto">Calidez, calma y descanso visual.</p><p>Fondos: un blanco cálido que suaviza la paleta pop y la hace más amable para los chicos.</p></template></button>
+    <div class="color-panel" id="color-panel" hidden><div class="color-panel__texto" aria-live="polite"></div></div>
+  </div>
+  <div class="filas"><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">Etapas del desarrollo</span>Qué colores atraen a cada edad</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <div class="tres">
+  <div><h5>Bebés</h5><h4>Alto contraste</h4><p>Su visión todavía se está desarrollando: los atraen el blanco y el negro, y después los primarios.</p></div>
+  <div><h5>2 a 8 años</h5><h4>Brillantes y llamativos</h4><p>Prefieren colores vivos que estimulan la vista y ayudan a diferenciar objetos y aprender palabras. Es nuestro público.</p></div>
+  <div><h5>Más grandes</h5><h4>Preferencias propias</h4><p>El gusto se vuelve personal: influyen la experiencia, la cultura y los personajes que les gustan.</p></div>
+ </div></div></details><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">Emoción y color</span>Cálidos, fríos y neutros</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <p class="grande">Cada familia de colores tiene un efecto distinto. Por eso no usamos todo del mismo color: combinamos para estimular sin saturar.</p>
+ <div class="tres">
+  <div><h4>Cálidos</h4><h5>Estimulan y dan energía</h5><p>Evocan alegría y calidez. En exceso pueden sobreestimular.</p></div>
+  <div><h4>Fríos</h4><h5>Calman y ayudan a concentrarse</h5><p>Transmiten tranquilidad y equilibrio. Ideales para pensar y planificar.</p></div>
+  <div><h4>Neutros</h4><h5>Equilibran y dan descanso</h5><p>El azul profundo y el crema dejan respirar a los colores vivos.</p></div>
+ </div></div></details></div>
+</section>
+
+<section class="quees" id="juego">
+  <div class="encabezado">
+    <p class="sobre">El juego</p>
+    <h2>¿Qué es <span class="apoyo">jugar?<img class="sobre-jugar" src="assets/rec/naranja-jugando.webp" alt="" aria-hidden="true" loading="lazy"></span></h2>
+    <p class="bajada">Jugar es la forma en que los chicos conocen el mundo: prueban, imaginan, se equivocan y vuelven a empezar. No hace falta un lugar especial ni un juguete: alcanza con tiempo, libertad y algo que invite.</p>
+  </div>
+  <div class="jugar-es">
+    <p><span>Jugar es</span> divertido<img class="bicho entre entre--1" src="assets/rec/amarillo-redondo.webp" alt="" aria-hidden="true" loading="lazy" style=""></p>
+    <p><img class="bicho entre entre--2" src="assets/rec/rosa-redondo.webp" alt="" aria-hidden="true" loading="lazy" style=""><span>Jugar es</span> aprender</p>
+    <p><span>Jugar es</span> encontrarse<img class="bicho entre entre--3" src="assets/rec/naranja-banana.webp" alt="" aria-hidden="true" loading="lazy" style=""></p>
+    <p><span>Jugar es</span> imaginar<img class="bicho entre entre--4" src="assets/rec/violeta-patas.webp" alt="" aria-hidden="true" loading="lazy" style=""></p>
+  </div>
+  <p class="mano nota nota--quees" style="">Jugando en la calle,<br>uno crece y aprende.</p>
+  <div class="filas"><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">Juego libre</span>No es lo mismo jugar que hacer una actividad</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <p class="grande">En el juego libre los chicos eligen cómo jugar: las reglas pueden cambiar y el rumbo aparece mientras juegan. En una actividad dirigida, el adulto define las consignas y el objetivo.</p>
+ <div class="dos">
+  <div><h4>Juego libre</h4><ul><li>Los chicos eligen a qué y cómo jugar</li><li>Las reglas se inventan y se cambian</li><li>El rumbo surge mientras juegan</li><li>El adulto acompaña, no dirige</li></ul></div>
+  <div><h4>Actividad dirigida</h4><ul><li>El adulto define la consigna</li><li>Las pautas están armadas de antemano</li><li>Hay un objetivo previsto</li><li>El chico sigue lo que le proponen</li></ul></div>
+ </div>
+ <p>Ejemplo: la rayuela tiene reglas, pero sigue siendo juego libre, porque las reglas son del juego y las deciden los chicos, no una consigna de afuera.</p></div></details><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">Para qué sirve</span>El juego aporta</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <p class="grande">Jugar no es un descanso del aprendizaje: es una de las formas más completas de aprender.</p>
+ <div class="cuatro">
+  <div><h4>Desarrollo físico</h4><p>Fortalece el cuerpo, el equilibrio y la coordinación.</p></div>
+  <div><h4>Desarrollo cognitivo</h4><p>Estimula la atención, la creatividad y la resolución de problemas.</p></div>
+  <div><h4>Desarrollo social</h4><p>Favorece la comunicación, la empatía y la construcción de vínculos.</p></div>
+  <div><h4>Bienestar emocional</h4><p>Aporta confianza, autonomía y disfrute.</p></div>
+ </div>
+ <div class="tres estudios">
+  <div><h5>Autonomía · Barker et al. 2014</h5><p>Más juego poco estructurado, más capacidad para organizarse solos.</p></div>
+  <div><h5>Vínculos · Zhao y Gibson 2022</h5><p>Jugar con otros a los 3 años se asocia a menos dificultades a los 7.</p></div>
+  <div><h5>Bienestar · Dodd et al. 2022</h5><p>Más juego aventurero, menos dificultades emocionales y con pares.</p></div>
+ </div></div></details><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">Juego de rol</span>¿Qué es el juego de rol?</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <p class="grande">En el juego de rol el chico le da un significado a algo que no lo tiene y se imagina cosas por encima de la realidad: un caño se vuelve un tren, una pared una montaña, una bocina un teléfono. Es una forma de jugar que pone en juego la imaginación, el lenguaje y el vínculo con otros.</p>
+ <h4 class="suelto">Dentro del juego de rol, el juego puede ser:</h4>
+ <div class="dos">
+  <div><h4>Libre</h4><p>Cada chico pone sus propias reglas y las puede cambiar mientras juega. No hay ganador ni un final fijo.</p><ul><li>Se inventa sobre la marcha</li><li>Cada uno a su ritmo</li><li>No hay una forma correcta</li></ul><h5>En nuestros juegos</h5><p class="juegos"><button type="button" class="nombre-juego" data-juego="va-y-viene">Va y viene</button><button type="button" class="nombre-juego" data-juego="a-ver-si-llego">A ver si llego</button><button type="button" class="nombre-juego" data-juego="me-escuchas">¿Me escuchás?</button><button type="button" class="nombre-juego" data-juego="toca-toca">Toca toca</button></p></div>
+  <div><h4>Reglado</h4><p>Hay reglas compartidas que todos conocen antes de empezar, como en un memotest o un ta te ti. Se cruza con los juegos de ingenio.</p><ul><li>Turnos y reglas comunes</li><li>Un objetivo claro</li><li>Se juega con otros</li></ul><h5>En nuestros juegos</h5><p class="juegos"><button type="button" class="nombre-juego" data-juego="donde-esta">¿Dónde está?</button><button type="button" class="nombre-juego" data-juego="ta-te-tu">Ta te tú</button></p></div>
+ </div>
+ <p>El mismo juego puede prestarse a las dos cosas: en ¿Dónde está? se puede buscar pareja con reglas o inventar combinaciones libres.</p></div></details><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">Por qué importa</span>Cambiaron los lugares donde se juega</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <div class="tres cifras">
+  <div><p class="cifra">75%</p><p>de los chicos necesita que un adulto los acompañe para salir a jugar (encuesta propia, Balvanera).</p></div>
+  <div><p class="cifra">Antes</p><p>la vereda, la calle y la esquina eran escenario de juego. Hoy lo son el club y las pantallas (Makrucz, 2024).</p></div>
+  <div><p class="cifra">+ juego</p><p>libre se asocia a más autonomía y menos dificultades emocionales (Barker 2014; Dodd 2022).</p></div>
+ </div></div></details></div>
+</section>
+
+<section class="acompanar" id="acompanar">
+  <div class="encabezado">
+    <p class="sobre">Acompañar</p>
+    <h2><span>Acompañar</span> <span><span class="marca marca--sin" style="--trazo:var(--amarillo)">sin<svg class="trazo trazo--circulo" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M214 22C150 4 66 10 30 40C-4 70 20 112 92 124C170 137 268 118 286 78C302 42 252 14 176 14C140 14 104 20 84 30"/></svg></span> dirigir</span></h2>
+    <p class="bajada">El adulto no tiene que enseñar a jugar: alcanza con habilitar el tiempo, estar cerca y confiar. Acá van algunas ideas para el día a día.</p>
+    <p class="mano nota nota--acompanar" style="">Acompañar también es<br>dar lugar a descubrir.</p>
+    <h3 class="sub">Ideas para el camino</h3>
+  </div>
+  <div class="consejos"><details class="consejo"><summary><span class="consejo__n">01</span><span class="consejo__t">Sumá 5 minutos</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Salir un poco antes deja tiempo para frenar en un juego sin apuro.</p></details><details class="consejo"><summary><span class="consejo__n">02</span><span class="consejo__t">Dejá que elija</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Que decida a qué jugar y cuánto tiempo. La iniciativa es parte del juego.</p></details><details class="consejo"><summary><span class="consejo__n">03</span><span class="consejo__t">No expliques el juego</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>No hay una forma correcta de usarlo. Dejá que lo descubra.</p></details><details class="consejo"><summary><span class="consejo__n">04</span><span class="consejo__t">Mirá desde cerca</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Estar presente no es intervenir. Acompañá con la mirada.</p></details><details class="consejo"><summary><span class="consejo__n">05</span><span class="consejo__t">Dejá que se arriesgue un poco</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Trepar un poco más alto le enseña a medir sus propios límites.</p></details><details class="consejo"><summary><span class="consejo__n">06</span><span class="consejo__t">Preguntá en vez de corregir</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>“¿Qué estás inventando?” abre más que “así no se hace”.</p></details><details class="consejo"><summary><span class="consejo__n">07</span><span class="consejo__t">Jugá si te invita</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Seguí sus reglas: por un rato, el que guía es el chico.</p></details><details class="consejo"><summary><span class="consejo__n">08</span><span class="consejo__t">Planificá el recorrido</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Con la app podés elegir el camino que tenga más juegos.</p></details></div>
+  <div class="mitos" hidden><details class="mito"><summary><span class="mito__frase"><small>Mito</small>“En la calle es peligroso jugar”</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="mito__saber"><p>Los juegos están en la fachada, fuera de la calzada, y se usan acompañados. Los estudios muestran que lo que más limita el juego es la percepción de inseguridad, más que el riesgo real.</p></div></details><details class="mito"><summary><span class="mito__frase"><small>Mito</small>“Para jugar hace falta una plaza”</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="mito__saber"><p>Cualquier recorrido puede tener oportunidades de juego. La vereda, la esquina y la calle fueron siempre escenario de juego.</p></div></details><details class="mito"><summary><span class="mito__frase"><small>Mito</small>“Si no lo organizo, no aprende”</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="mito__saber"><p>El juego libre, el que deciden los chicos, es el que más construye autonomía y capacidad de organizarse.</p></div></details><details class="mito"><summary><span class="mito__frase"><small>Mito</small>“Jugar es perder el tiempo”</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="mito__saber"><p>Jugar desarrolla el cuerpo, el pensamiento, los vínculos y las emociones. Es tiempo bien usado.</p></div></details><details class="mito"><summary><span class="mito__frase"><small>Mito</small>“Si se cae, es que salió mal”</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="mito__saber"><p>Un poco de riesgo, como trepar o mantener el equilibrio, ayuda a regular el miedo y a conocer los propios límites.</p></div></details></div>
+</section>
+
+<section class="proyecto" id="proyecto">
+  <div class="encabezado">
+    <p class="sobre">El proyecto</p>
+    <h2><span>La <span class="marca marca--resalte" style="--trazo:var(--amarillo)">ciudad<svg class="trazo trazo--resalte" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 38C80 24 200 30 290 20M14 62C104 52 190 58 288 48M12 84C90 74 196 82 280 74"/></svg></span></span> <span>también juega</span></h2>
+    <p class="bajada">Los chicos ya recorren la ciudad todos los días: al colegio, al club, a hacer mandados. El proyecto aprovecha esos recorridos para sumar oportunidades de juego en el camino, sin necesidad de ir a un lugar especial.</p>
+  </div>
+  <figure class="collage">
+    <div class="collage__caja">
+      <div class="collage__fotos"><img src="assets/fichas/banco-loco.webp" alt="Zig zag instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/gira-gira.webp" alt="Gira gira instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/paso-a-paso.webp" alt="Paso a paso instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/toca-toca.webp" alt="Toca toca instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/a-ver-si-llego.webp" alt="A ver si llego instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/va-y-viene.webp" alt="Va y viene instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/arriba-y-abajo.webp" alt="Arriba y abajo instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/dale-color.webp" alt="Dale color instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/dalo-vuelta.webp" alt="Dalo vuelta instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/donde-esta.webp" alt="¿Dónde está? instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/me-escuchas.webp" alt="¿Me escuchás? instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/paso-a-nivel.webp" alt="Paso a nivel instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/por-aca-pasa.webp" alt="Por acá pasa instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/que-ves.webp" alt="¿Qué ves? instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/segui.webp" alt="Seguí que llegás instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/ta-te-tu.webp" alt="Ta te tú instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/trepa-trepa.webp" alt="Trepa trepa instalado en la vereda" loading="lazy" width="1600" height="540"><img src="assets/fichas/vuelta-y-vuelta.webp" alt="Vuelta y vuelta instalado en la vereda" loading="lazy" width="1600" height="540"></div>
+      <img class="collage__suelto collage__suelto--estrella" src="assets/rec/estrella.webp" alt="" loading="lazy" style="--x:51.15%;--y:5.19%;--w:9.06%;rotate:0deg"><img class="collage__suelto collage__suelto--corazon" src="assets/rec/corazon.webp" alt="" loading="lazy" style="--x:0.02%;--y:70.53%;--w:7.99%;rotate:-16deg"><img class="collage__suelto collage__suelto--sol" src="assets/rec/sol.webp" alt="" loading="lazy" style="--x:51.15%;--y:41.53%;--w:11.36%;rotate:0deg"><img class="collage__suelto collage__suelto--nube" src="assets/rec/nube.webp" alt="" loading="lazy" style="--x:96.30%;--y:62.44%;--w:15.89%;rotate:4deg"><img class="collage__suelto collage__suelto--flor" src="assets/rec/flor.webp" alt="" loading="lazy" style="--x:41.92%;--y:62.60%;--w:11.36%;rotate:10deg"><img class="collage__suelto collage__suelto--lluvia" src="assets/rec/lluvia-amarilla.webp" alt="" loading="lazy" style="--x:1.04%;--y:7.94%;--w:8.97%;rotate:0deg"><img class="collage__suelto collage__suelto--arcoiris" src="assets/rec/arcoiris.webp" alt="" loading="lazy" style="--x:12.05%;--y:38.78%;--w:12.70%;rotate:-8deg">
+    </div>
+    <figcaption>El camino invita a jugar.</figcaption>
+  </figure>
+  <div class="filas"><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">El problema</span>¿Dónde juegan hoy los chicos?</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo"><p class="grande">En barrios densos como Balvanera hay poco espacio verde y mucho tránsito. Los chicos casi siempre van acompañados y el juego se desplaza a lugares programados y a las pantallas. Los adultos, con poco tiempo, eligen el camino más rápido.</p></div></details><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">La propuesta</span>Un sistema de juego en el recorrido</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
+ <p class="grande">Cuatro piezas que trabajan juntas. La fachada es nuestro límite: los juegos se apoyan en ella, sin invadir la calle.</p>
+ <div class="piezas">
+  <div><h4>Juegos</h4><p>18 juegos de caño en las fachadas: físicos, sensoriales, de exploración y de ingenio.</p></div>
+  <div><h4>App</h4><p>Para planificar el recorrido y ver qué juegos hay en el camino.</p></div>
+  <div><h4>Web</h4><p>Para entender el valor del juego y cómo acompañarlo.</p><p>La web funciona como un soporte informativo y educativo para los adultos, acercando contenidos sobre crianza lúdica, juego libre y desarrollo infantil. Busca comprender el valor del juego cotidiano y cómo la ciudad y los recorridos pueden ampliar las oportunidades de jugar más allá de los espacios tradicionales.</p></div>
+ </div></div></details></div>
+</section>
+
+<section class="app" id="app">
+  <div class="app__texto">
+    <p class="sobre">La app</p>
+    <h2><span>Planificar</span> <span>para dejar <span class="marca marca--doble" style="--trazo:var(--amarillo)">jugar<svg class="trazo trazo--doble" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 14C45 2 70 24 112 13C150 3 178 24 218 13C248 5 270 12 295 9M12 32C52 20 78 40 118 30C156 21 186 40 224 30C252 23 272 29 288 27"/></svg></span></span></h2>
+    <p class="bajada">La app permite que los adultos anticipen e identifiquen las oportunidades de juego que aparecen en sus recorridos cotidianos. Así cada familia elige el camino que mejor le queda, mientras el juego se integra al desplazamiento sin imponer un camino único.</p>
+    <ol class="pasos"><li>Elegí el destino</li><li>Compará caminos</li><li>Filtrá por tipo de juego</li><li>Conocé cada juego</li><li>Salí a jugar</li></ol>
+    <div class="app__pie">
+      <a class="video" href="https://drive.google.com/file/d/1bScLLPDMXcnEFYzci8xnHH1XJDq6PoM8/view?usp=drive_link" target="_blank" rel="noopener"><img src="assets/fig/qr.png" alt="Código QR del video" width="170" height="170" loading="lazy"><span class="mano">Mirá cómo se usa</span></a>
+      <p class="mano nota nota--app" style="">¿Y si... el camino a casa<br>también fuera un juego?</p>
+    </div>
+  </div>
+  <div class="app__celus">
+    <img class="bicho celu-bicho" src="assets/rec/amarillo-redondo.webp" alt="" aria-hidden="true" loading="lazy" style="">
+    <img class="celu celu--1" src="assets/fig/cel-mapa.webp" alt="Pantalla de la app con el mapa de juegos" loading="lazy">
+    <img class="celu celu--2" src="assets/fig/cel-recorrido.webp" alt="Pantalla de la app con un recorrido" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <img class="deco deco--ancha" src="assets/rec/sol.webp" alt="" aria-hidden="true" loading="lazy" style="left:77%;top:7%;width:clamp(150px,20vw,370px);rotate:0deg">
+    <img class="deco deco--ancha" src="assets/rec/nube.webp" alt="" aria-hidden="true" loading="lazy" style="left:59.6%;top:37.3%;width:clamp(140px,19.1vw,360px);rotate:-4deg">
+    <img class="deco deco--ancha" src="assets/rec/corazon.webp" alt="" aria-hidden="true" loading="lazy" style="left:63%;top:8.6%;width:clamp(70px,9.5vw,180px);rotate:12deg">
+    <img class="deco deco--ancha" src="assets/rec/flor.webp" alt="" aria-hidden="true" loading="lazy" style="left:82%;top:44%;width:clamp(110px,14vw,260px);rotate:-8deg">
+    <img class="deco deco--ancha" src="assets/rec/ondas.webp" alt="" aria-hidden="true" loading="lazy" style="left:68.7%;top:60.3%;width:clamp(70px,10vw,180px);rotate:-6deg">
+  <div class="franja franja--pie" aria-hidden="true"><img src="assets/rec/lluvia-amarilla.webp" alt="" loading="lazy"><img src="assets/rec/flor.webp" alt="" loading="lazy"><img src="assets/rec/nube.webp" alt="" loading="lazy"></div>
+  <p class="mano pie__nota">A la vuelta, un juego y otro, y otro...</p>
+  <p class="pie__lema">Entender para <span class="marca marca--resalte" style="--trazo:var(--rosa)">acompañar.<svg class="trazo trazo--resalte" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 38C80 24 200 30 290 20M14 62C104 52 190 58 288 48M12 84C90 74 196 82 280 74"/></svg></span></p>
+  <p class="pie__texto">Una propuesta de diseño para que la ciudad y los recorridos de todos los días amplíen las oportunidades de jugar.</p>
+  <div class="pie__abajo">
+    <p><strong>LAB 8 · UTDT 2026</strong> <span>Josefina Bulbarella · Josefina De Vicentis · Victoria Suárez</span></p>
+  </div>
+</footer>
+
+<script src="js/vendor/three.min.js" defer></script>
+<script src="js/visor.js" defer></script>
+<script src="js/datos.js" defer></script>
+<script src="js/mapa.js" defer></script>
+<script src="js/tipos3d.js" defer></script>
+<script src="js/web.js" defer></script>
+</body>
+</html>
