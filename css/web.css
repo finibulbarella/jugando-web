@@ -751,3 +751,7 @@ summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .piezas > div { padding: 14px 0 16px; }
 
 .portada__lema { max-width: 36em; margin-top: 8px; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.4; }
+
+/* v48: que se note que las filas se abren (flechita visible) */
+.fila > summary .abre { display: block; }
+.mito summary .abre { display: block; }
