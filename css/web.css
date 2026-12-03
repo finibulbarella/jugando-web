@@ -751,14 +751,3 @@ summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .piezas > div { padding: 14px 0 16px; }
 
 .portada__lema { max-width: 36em; margin-top: 8px; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.4; }
-
-/* v48: filas como tarjetas redondeadas que se ven tocables (sin flechita) */
-.fila { border-radius: 28px; background: rgba(0, 62, 85, .07); padding: 0 clamp(20px, 2.4vw, 36px); transition: background .2s ease, scale .2s ease; }
-#juego .fila { background: rgba(255, 255, 255, .38); }
-.fila > summary { padding: 20px 0 22px; }
-.fila > summary:hover .fila__titulo { translate: 0 0; }
-.fila:hover { scale: 1.006; background: rgba(0, 62, 85, .12); }
-#juego .fila:hover { background: rgba(255, 255, 255, .55); }
-.fila[open] { background: rgba(0, 62, 85, .1); }
-#juego .fila[open] { background: rgba(255, 255, 255, .5); }
-.fila + .fila { margin-top: clamp(10px, 1.2vw, 18px); }
