@@ -7,7 +7,7 @@
 
   /* el círculo de "jugar." arranca sin dibujar */
   const circulo = $('.portada .dibujo');
-  const dibujar = () => setTimeout(() => circulo.classList.add('dibujado'), quieto ? 0 : 900);
+  const dibujar = () => setTimeout(() => circulo.classList.add('dibujado'), quieto ? 0 : 150);
   if (document.fonts) document.fonts.ready.then(dibujar); else dibujar();
 
   /* el bicho rosa nunca toca el círculo: si la pantalla es angosta, se achica */

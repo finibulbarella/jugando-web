@@ -939,3 +939,51 @@ h2, h3, h4, .sub, .pie__lema { text-wrap: balance; }
 .video .mano { font-family: var(--texto) !important; font-weight: 800 !important; }
 .quees__dice { width: 7.6em; right: calc(100% + clamp(110px, 12.4vw, 190px)); }
 @media (max-width: 760px) { .pie__dice { grid-column: 1 !important; justify-self: end; margin: 24px 0 -8px; } .pie__tarjeta .pie__dice + .pie__bicho { margin-top: 0; } }
+/* ---------- v54: como los afiches y las tarjetas ----------
+   palabra grande en Calistoga y color + frase corta abajo (como "Por qué importa");
+   lo que dice un personaje va chiquito, inclinado y pegado a su bicho */
+/* El juego: Juego libre, Para qué sirve y Juego de rol con palabra grande de color */
+#juego .fila__cuerpo :is(.dos, .cuatro) > div > h4,
+#juego .fila__cuerpo .dos > div > h4 { font-size: clamp(2.6rem, 4.6vw, 4.4rem) !important; line-height: 1; margin: 0 0 14px; color: var(--k) !important; }
+#juego .fila__cuerpo .cuatro > div > h4 { font-size: clamp(2.2rem, 3.4vw, 3.3rem) !important; }
+#juego .fila__cuerpo :is(.dos, .cuatro) > div > h5 { margin: 0 0 6px; color: var(--azul); }
+#juego .fila__cuerpo :is(.dos, .cuatro) > div:nth-child(1) { --k: var(--rosa); }
+#juego .fila__cuerpo :is(.dos, .cuatro) > div:nth-child(2) { --k: var(--violeta); }
+#juego .fila__cuerpo :is(.dos, .cuatro) > div:nth-child(3) { --k: var(--naranja); }
+#juego .fila__cuerpo :is(.dos, .cuatro) > div:nth-child(4) { --k: var(--azul); }
+#juego .fila__cuerpo .dos > div > ul + h5 { margin-top: 26px; }
+/* El problema: tres palabras grandes con su frase */
+.proyecto .problema .cifra { font: 400 clamp(2.4rem, 4.2vw, 4rem)/1 var(--titulo) !important; white-space: nowrap; margin: 0 0 14px; }
+.proyecto .problema > div:nth-child(1) .cifra { color: var(--rosa); }
+.proyecto .problema > div:nth-child(2) .cifra { color: var(--violeta); }
+.proyecto .problema > div:nth-child(3) .cifra { color: var(--naranja); }
+.proyecto .problema p:not(.cifra) { font: 400 clamp(1rem, 1.15vw, 1.06rem)/1.5 var(--texto); }
+/* La propuesta: una pieza abajo de la otra, título en col 1–2 y texto en 3–10, sin franja vacía */
+.proyecto .fila__cuerpo .piezas { row-gap: 0; }
+.proyecto .fila__cuerpo .piezas > div { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-col); padding: 14px 0; }
+.proyecto .fila__cuerpo .piezas > div > h4 { grid-column: 1 / span 2; grid-row: 1 / span 2; margin: 0; }
+.proyecto .fila__cuerpo .piezas > div > p { grid-column: 3 / span 8; }
+/* frases de personajes: chicas, inclinadas, pegadas al bicho */
+.portada__bicho .mano, .dicho .mano, .juegos .mano, .app__dice, .pie__dice, .quees__dice, .acompanar__dicho .mano { font-size: clamp(1rem, 1.35vw, 1.3rem) !important; line-height: 1.2; }
+.portada__bicho .mano { font-size: clamp(1.15rem, 1.8vw, 1.6rem) !important; }
+/* pie: "Vení a jugar" junto a la cabeza del bicho */
+.pie__tarjeta { --bicho: clamp(150px, 17vw, 260px); }
+.pie__dice { grid-column: 9 / span 4 !important; grid-row: 1 / span 3; align-self: end; justify-self: end; margin: 0 calc(var(--bicho) * .72) calc(var(--bicho) * 1.42) 0 !important; rotate: -8deg; white-space: nowrap; z-index: 1; }
+/* La app: la pregunta pegada a la cabeza del bicho amarillo */
+.app__dice { right: calc(8.4% + min(46%, 250px, 31svh) * .7); top: 6%; max-width: 12em; rotate: -6deg; }
+/* "¿Qué es jugar?": la frase pegada al bicho violeta */
+.quees__dice { right: calc(100% + clamp(120px, 11vw, 170px)); width: 8.5em; top: 20%; translate: 0; rotate: -6deg; }
+/* Acompañar: el bicho naranja dice la frase, al lado del título */
+.acompanar .encabezado { position: relative; }
+.acompanar__dicho { position: absolute; right: var(--lado); top: clamp(110px, 12vw, 170px); width: clamp(200px, 22vw, 320px); pointer-events: none; }
+.acompanar__dicho img { display: block; width: 100%; height: auto; }
+.acompanar__dicho .mano { position: absolute; right: 70%; bottom: 78%; width: 10em; margin: 0; color: var(--crema); rotate: -7deg; text-align: right; }
+@media (max-width: 760px) {
+  .proyecto .fila__cuerpo .piezas > div { display: block; }
+  .proyecto .problema .cifra { white-space: normal; }
+  .pie__dice { grid-column: 1 !important; grid-row: auto; justify-self: end; margin: 24px 90px -10px 0 !important; }
+  .app__dice { right: auto; }
+  .acompanar__dicho { position: relative; right: auto; top: auto; width: 150px; margin: 40px 0 0 auto; }
+  .acompanar__dicho .mano { right: 85%; bottom: 60%; width: 9em; }
+}
+.acompanar__dicho .mano { bottom: 96%; right: 52%; }
