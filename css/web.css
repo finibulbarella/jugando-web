@@ -1000,3 +1000,7 @@ h2, h3, h4, .sub, .pie__lema { text-wrap: balance; }
 .pie__bicho { grid-column: 9 / span 3; grid-row: 1 / span 3; justify-self: start; }
 .pie__dice { grid-column: 9 / span 3 !important; grid-row: 1 / span 3; justify-self: start; margin: 0 0 calc(var(--bicho) * 1.5) -3.2em !important; }
 @media (max-width: 760px) { .pie__bicho, .pie__dice { grid-row: auto; } .pie__bicho { justify-self: end; } .pie__dice { justify-self: end; margin: 24px 90px -10px 0 !important; } }
+
+/* v56: "ciudad" con el óvalo fino de crayón (sin resaltador grueso) */
+.proyecto h2 .marca--sin { margin-inline: .04em .06em; }
+.proyecto h2 .marca--sin .trazo--circulo { left: -8%; width: 116%; top: -4%; height: 116%; }
