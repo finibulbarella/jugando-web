@@ -987,3 +987,16 @@ h2, h3, h4, .sub, .pie__lema { text-wrap: balance; }
   .acompanar__dicho .mano { right: 85%; bottom: 60%; width: 9em; }
 }
 .acompanar__dicho .mano { bottom: 96%; right: 52%; }
+/* v55 */
+/* Para qué sirve: los estudios caen en los mismos cuartos que los cuatro de arriba */
+.fila__cuerpo > .tres.estudios > div { grid-column: span 3; }
+/* El problema: palabras un poco más chicas para que ninguna llene su columna */
+.proyecto .problema .cifra { font-size: clamp(2.1rem, 3.5vw, 3.3rem) !important; }
+/* pie: el bicho más cerca del título, sin hueco en el medio */
+.pie__tarjeta { --bicho: clamp(170px, 19vw, 290px); }
+.pie__bicho { grid-column: 8 / span 3; max-width: 290px; justify-self: start; }
+.pie__dice { grid-column: 7 / span 3 !important; justify-self: end; margin: 0 calc(var(--bicho) * -.1) calc(var(--bicho) * 1.45) 0 !important; }
+@media (max-width: 760px) { .pie__bicho { grid-column: 1; justify-self: end; } .pie__dice { grid-column: 1 !important; margin: 24px 90px -10px 0 !important; } }
+.pie__bicho { grid-column: 9 / span 3; grid-row: 1 / span 3; justify-self: start; }
+.pie__dice { grid-column: 9 / span 3 !important; grid-row: 1 / span 3; justify-self: start; margin: 0 0 calc(var(--bicho) * 1.5) -3.2em !important; }
+@media (max-width: 760px) { .pie__bicho, .pie__dice { grid-row: auto; } .pie__bicho { justify-self: end; } .pie__dice { justify-self: end; margin: 24px 90px -10px 0 !important; } }
