@@ -159,14 +159,14 @@
       if (!o.isMesh || PAREDES.includes(o.material.color.getHexString())) return;
       const P = o.geometry.attributes.position, I = o.geometry.index, k = [];
       for (let t = 0; t < I.count; t += 3) {
-        let X = 0, Y = 0, Z = 0, arriba = 0;
+        let X = 0, Y = 0, Z = 0, arriba = 0; /* solo lo que queda entero debajo del paño: nada queda colgando */
         for (let e = 0; e < 3; e++) {
           v.fromBufferAttribute(P, I.getX(t + e));
           X += v.x * c - v.z * s; Y += v.y; Z += v.x * s + v.z * c; arriba = Math.max(arriba, v.y);
         }
         X /= 3; Y /= 3; Z /= 3;
         /* el zócalo queda: es el mismo de toda la cuadra */
-        const dentro = arriba > 0.32 && X > x0 && X < x1 && Y > ACERA - 0.01 && Y < y1 && Z > FACHADA - 1.5 && Z < FACHADA + 0.6;
+        const dentro = arriba > 0.32 && arriba < y1 + 0.02 && X > x0 && X < x1 && Y > ACERA - 0.01 && Z > FACHADA - 1.5 && Z < FACHADA + 0.6;
         if (!dentro) k.push(I.getX(t), I.getX(t + 1), I.getX(t + 2));
       }
       if (k.length !== I.count) o.geometry.setIndex(k);
@@ -316,7 +316,7 @@
       /* el juego (sin placa ni tipología): contra la pared, al borde de la vereda o en el medio */
       const zj0 = Math.min(P.juego[2], (P.lineas || P.juego)[2]), zj1 = Math.max(P.juego[5], (P.lineas || P.juego)[5]);
       const f = m.donde === 'pared' ? PANO + 0.002 + j.centro.z
-        : m.donde === 'borde' ? A - 0.16 - (zj1 - j.centro.z)
+        : m.donde === 'borde' ? A - 0.26 - (zj1 - j.centro.z)
         : m.donde === 'medio' ? (FACHADA + A) / 2 - ((zj0 + zj1) / 2 - j.centro.z)
         : (FACHADA + A) / 2;
       let pos = aMundo(lado, m.x, y, f), giroJ = lado * Math.PI / 2 + (m.volver ? Math.PI : 0);

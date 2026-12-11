@@ -26,7 +26,7 @@ ARCH = {
 }
 PARED_Y = {'va-y-viene': 900, 'gira-gira': 620}  # dónde está la pared en el Rhino (mm), si no es Y=0
 # las rayas pintadas se cortan a este largo a cada lado del juego (mm), para no pisar a los vecinos
-MARGEN_LINEAS = 600
+MARGEN_LINEAS = 100000  # 11/12: las rayas van enteras, como en el Rhino
 
 
 def sacar(n):
@@ -253,8 +253,9 @@ def convertir(gid, raiz, repo):
     x0 = min(o['mn'][0] for o in resto) - MARGEN_LINEAS; x1 = max(o['mx'][0] for o in resto) + MARGEN_LINEAS
     for o in OBJ:
         if o['o'].startswith(('LINEAS', 'DIBUJOS')):
-            cx = V[o['T'][:, :, 0]].mean(1)[:, 0]
-            o['T'] = o['T'][(cx >= x0) & (cx <= x1)]
+            c = V[o['T'][:, :, 0]].mean(1)
+            # enteras a lo largo, pero sin pasar el cordón (la vereda del barrio mide 1,72 desde la pared)
+            o['T'] = o['T'][(c[:, 0] >= x0) & (c[:, 0] <= x1) & (-(c[:, 1] - y0) * K <= 1.66)]
     OBJ = [o for o in OBJ if len(o['T'])]
     GR, asig = agrupar(gid, OBJ, V, VN)
 

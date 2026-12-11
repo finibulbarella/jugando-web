@@ -1,4 +1,3 @@
-# Herramientas de la v48 (rutas de /tmp del entorno de Claude: adaptarlas). fachada.py rasteriza las fachadas de ciudad.json; ubicar.py busca lugar para cada juego, su placa y su tipología.
 import json,re,math,base64,numpy as np,sys
 R='/home/user/jugando-web/'
 s=open(R+'js/datos.js').read()
@@ -38,6 +37,10 @@ def ciego(obj,lado,xa,xb,ya,yb,zocalo=False):
 def saliente(obj,lado,xa,xb,ya,yb):
     o,p=ras(obj,lado); dp=p[fil(ya):fil(yb)+1, cel(xa):cel(xb)+1]
     return (dp>20.73).any()
+def plano(obj,lado,xa,xb,ya,yb):
+    o,p=ras(obj,lado); sub=o[fil(ya):fil(yb)+1, cel(xa):cel(xb)+1]; dp=p[fil(ya):fil(yb)+1, cel(xa):cel(xb)+1]
+    # pared (o algo que se va a tapar) y nunca una fachada retirada
+    return ((dp>20.655)|(sub!=1)).all() and ((dp<20.69)|(sub!=1)).all()
 def prof(obj,lado,xa,xb,ya,yb):
     o,p=ras(obj,lado); return p[fil(ya):fil(yb)+1, cel(xa):cel(xb)+1].max()
 J={g:json.load(open(R+f'assets/juegos/{g}.json'))['partes'] for g in L}
@@ -87,6 +90,7 @@ def segs(obj,lado,i0,i1):
         if out and out[-1][2]==h: out[-1][1]=round(x+DX,3)
         else: out.append([round(x,3),round(x+DX,3),h])
     return out
+SEMILLA={'gira-gira':8.0,'dalo-vuelta':-12.5}
 res={}; ocup={}
 orden=sorted(L, key=lambda g:(g not in BORDE and g not in MEDIO))
 for g in orden:
@@ -94,13 +98,14 @@ for g in orden:
     if v['donde']=='ochava': continue
     P=J[g]; obj=MZ[tipo[g]]; lado=v['lado']
     li=P.get('lineas',P['juego'])
-    jx0=min(P['juego'][0][0],li[0][0]); jx1=max(P['juego'][1][0],li[1][0])
+    jx0=P['juego'][0][0]; jx1=P['juego'][1][1-1+0] if False else P['juego'][1][0]
     jc=(P['juego'][0][0]+P['juego'][1][0])/2
     H=max(P['juego'][1][1],li[1][1])+ACERA+0.04
     pw=(P['placa'][1][0]-P['placa'][0][0])/2; tw=(P['tipo'][1][0]-P['tipo'][0][0])/2
     ty1=P['tipo'][1][1]+ACERA
     obst=vereda(obj,lado)
     caja=v['caja']; x0=v['x']-(caja[0]+caja[3])/2+jc
+    x0=SEMILLA.get(g,x0)
     borde = g in BORDE or g in MEDIO
     mejor=None
     for c in np.arange(x0-6,x0+6.001,0.05):
@@ -113,12 +118,15 @@ for g in orden:
                 px=ep+sp*(0.10+pw); tx=et-sp*(0.25+tw)
             lo=min(a0,px-pw,tx-tw); hi=max(a1,px+pw,tx+tw)
             if lo<-17.3 or hi>17.3: continue
-            if any(o2[0]==lado and not (hi+0.8<o2[1] or lo-0.8>o2[2]) for o2 in ocup.get(obj,[])): continue
+            sep=4.0 if borde else 0.8
+            if any(o2[0]==lado and not (hi+sep<o2[1] or lo-sep>o2[2]) for o2 in ocup.get(obj,[])): continue
             if borde and any(not (a1+0.3<b0 or a0-0.3>b1) for b0,b1 in obst): continue
             if borde: xa,xb=min(px-pw-0.12,tx-tw-0.35),max(px+pw+0.12,tx+tw+0.35)
             else: xa,xb=min(lo-0.12,tx-tw-0.35),max(hi+0.12,tx+tw+0.35)
             if saliente(obj,lado,tx-tw-0.3,tx+tw+0.3,P["tipo"][0][1]+ACERA,ty1+0.15): continue
             t,tap=tapa(obj,lado,xa,xb,ty1+0.06)
+            if not plano(obj,lado,px-pw,px+pw,P['placa'][0][1]+ACERA,P['placa'][1][1]+ACERA): continue
+            if not plano(obj,lado,tx-tw,tx+tw,P['tipo'][0][1]+ACERA,ty1): continue
             grande=any(b_-a_>=2.5 and b_>t[0] and a_<t[1] for a_,b_,_ in comps(obj,lado))
             if t[0]<-17.6 or t[1]>17.6: continue
             costo=abs(c-x0)+1.5*tap+0.5*(t[1]-t[0]-(xb-xa))+(10 if grande else 0)

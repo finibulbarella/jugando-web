@@ -151,3 +151,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha__foto { aspect-ratio: 1600 / 519; margin: 16px 0 18px; }
 .ficha__foto img { object-fit: contain; }
 .ficha dl { grid-template-columns: repeat(3, 1fr); gap: 12px 16px; margin-top: 16px; }
+/* v49: la info de la ficha se reparte en toda la altura (sin hueco abajo) */
+.ficha__rueda { display: flex; flex-direction: column; }
+.ficha__rueda > * { flex-shrink: 0; }
+.ficha__como { font-size: clamp(1.05rem, 1.25vw, 1.2rem); }
+.ficha__foto { margin: auto 0; }
+.ficha__aporta { font-size: clamp(1.05rem, 1.2vw, 1.15rem); line-height: 1.5; }
+.ficha dl { margin-top: auto; padding-top: 18px; }
