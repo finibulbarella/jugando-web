@@ -51,6 +51,16 @@ const Visor = (() => {
     }
     return texturas[nombre];
   }
+  function imagenJuego(nombre) {
+    if (!texturas['j' + nombre]) {
+      texturas['j' + nombre] = imagen('assets/juegos/tex/' + nombre + '.webp').then(img => {
+        const c = lienzo(img.width, img.height);
+        c.getContext('2d').drawImage(img, 0, 0);
+        return comoTextura(c);
+      });
+    }
+    return texturas['j' + nombre];
+  }
   function perforado() {
     const c = lienzo(64, 64), g = c.getContext('2d');
     g.fillStyle = '#b9bbbd'; g.fillRect(0, 0, 64, 64);
@@ -165,8 +175,18 @@ const Visor = (() => {
           for (let i = 0; i < pos.length / 3; i++) { uv[i * 2] = pos[i * 3] * 22; uv[i * 2 + 1] = pos[i * 3 + 1] * 22; }
           geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
         }
-        const clave = m.c + m.m;
-        const malla = new T.Mesh(geo, mats[clave] || (mats[clave] = material(m.c, m.m)));
+        let mat;
+        if (m.t) {
+          /* placa de la señalética y stickers de los juegos nuevos: malla con su imagen */
+          const uq = new Uint16Array(bytes(m.u)), uv = new Float32Array(uq.length);
+          for (let i = 0; i < uq.length; i++) uv[i] = uq[i] / 65535;
+          geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
+          mat = mats['t' + m.t] || (mats['t' + m.t] = new T.MeshStandardMaterial({ map: await imagenJuego(m.t), roughness: 0.55, side: T.DoubleSide, alphaTest: 0.5 }));
+        } else {
+          const clave = m.c + m.m;
+          mat = mats[clave] || (mats[clave] = material(m.c, m.m));
+        }
+        const malla = new T.Mesh(geo, mat);
         malla.castShadow = true; malla.receiveShadow = true;
         if (p) { malla.userData.pieza = m.g; p.nodo.add(malla); } else this.raiz.add(malla);
       }
