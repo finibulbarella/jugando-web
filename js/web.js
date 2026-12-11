@@ -178,9 +178,10 @@
       });
       aro.appendChild(t); return t;
     });
-    sticky.appendChild(aro); escena.appendChild(sticky);
     const tit = document.createElement('h3'); tit.className = 'sub mitos-tit'; tit.textContent = 'Mitos';
-    caja.after(tit, escena);
+    const pista = document.createElement('div'); pista.className = 'anillo__pista'; pista.appendChild(aro);
+    sticky.append(tit, pista); escena.appendChild(sticky);
+    caja.after(escena);
     let giro = 0, activa = 0, objetivo = null;
     const paso = 360 / n;
     const largo = () => escena.offsetHeight - sticky.offsetHeight;
@@ -190,7 +191,7 @@
     };
     function pintar() {
       const R = Math.max(340, Math.min(innerWidth * 0.5, 760));
-      aro.style.setProperty('--r', R + 'px');
+      aro.style.setProperty('--r', R + 'px'); aro.style.transform = 'translateZ(' + (-R) + 'px)';
       tarjetas.forEach((t, i) => {
         let a = i * paso - giro; a = ((a + 540) % 360) - 180;       /* -180..180, 0 = al frente */
         const c = Math.cos(a * Math.PI / 180);

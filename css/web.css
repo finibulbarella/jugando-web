@@ -1004,3 +1004,31 @@ h2, h3, h4, .sub, .pie__lema { text-wrap: balance; }
 /* v56: "ciudad" con el óvalo fino de crayón (sin resaltador grueso) */
 .proyecto h2 .marca--sin { margin-inline: .04em .06em; }
 .proyecto h2 .marca--sin .trazo--circulo { left: -8%; width: 116%; top: -4%; height: 116%; }
+
+/* v57 (ronda 8) */
+/* Los juegos: toda la primera parte entra en una pantalla, como Los colores */
+@media (min-width: 761px) {
+  .juegos__primera { height: calc(100svh - var(--nav)); min-height: 0; }
+  .juegos__primera .tipos { flex: 1 1 0; min-height: 0; }
+  .juegos h2 { font-size: min(clamp(3.1rem, 8vw, 7.4rem), 10.4svh); }
+  .juegos .encabezado { padding-top: clamp(20px, 3.4svh, 64px); padding-bottom: clamp(10px, 1.8svh, 26px); }
+  .juegos .encabezado .bajada { margin-top: clamp(8px, 1.4svh, 18px); }
+  .juegos .encabezado .sobre { margin-top: clamp(12px, 2.6svh, 34px); }
+  .tipo__boton { padding-block: clamp(8px, 1.8svh, 28px) clamp(8px, 1.8svh, 24px); }
+  .tipo__forma { height: min(130px, 11svh); }
+}
+/* banda de bichos un poco más grande */
+.banda__icono { width: clamp(110px, 11vw, 190px); }
+/* Mitos: título y fichas en la misma pantalla, fichas del tamaño de Ideas para el camino */
+.anillo { height: 170vh; }
+.anillo__escena { display: grid; grid-template-rows: auto 1fr; place-items: stretch; padding-top: clamp(20px, 4svh, 48px); }
+.anillo__escena .mitos-tit { margin: 0; }
+.anillo__pista { position: relative; display: grid; place-items: center; min-height: 0; }
+.anillo__t { width: clamp(240px, 26vw, 380px); margin-left: calc(clamp(240px, 26vw, 380px) / -2); padding: clamp(18px, 2vw, 28px); }
+.anillo__t.abierta { width: clamp(280px, 32vw, 460px); margin-left: calc(clamp(280px, 32vw, 460px) / -2); }
+.anillo__frase { font: 800 clamp(1.3rem, 2vw, 1.9rem)/1.2 var(--texto); }
+.anillo__saber { font: 400 clamp(1rem, 1.3vw, 1.2rem)/1.45 var(--texto); margin-top: 10px; }
+.anillo { height: 150vh; }
+.anillo__escena { height: min(600px, calc(100svh - var(--nav))); }
+.anillo__escena { height: min(560px, calc(100svh - var(--nav))); overflow-x: clip; overflow-y: visible; }
+.anillo__pista { place-items: start center; padding-top: clamp(100px, 15svh, 140px); }
