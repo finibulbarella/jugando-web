@@ -776,3 +776,53 @@ summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .colores .tres { margin-bottom: 0; gap: 20px clamp(28px, 4vw, 64px); }
 .colores .tres h4 { font-size: clamp(1.6rem, 2.2vw, 2.2rem); white-space: nowrap; }
 @media (max-width: 760px) { .colores .tres h4 { white-space: normal; } }
+/* ---------- v50: contenido de las filas con el lenguaje de las tarjetas para padres ----------
+   bajada grande a la izquierda, títulos en Calistoga, volanta chica, texto corto en columna angosta, sin viñetas ni cajas */
+.fila__cuerpo { padding: 4px 0 52px; }
+.fila__cuerpo .grande, .fila__cuerpo > p.grande { max-width: 30em !important; font: 500 clamp(1.25rem, 1.75vw, 1.6rem)/1.35 var(--texto); margin: 0 0 clamp(28px, 3vw, 44px); }
+.fila__cuerpo > p:not(.grande) { max-width: 46em !important; font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.5 var(--texto); margin-top: 28px; }
+.fila__cuerpo :is(.dos, .tres, .cuatro) { gap: 32px var(--gap-col); margin: 0; align-items: start; }
+.fila__cuerpo :is(.dos, .tres, .cuatro) > div > h5,
+#juego .fila__cuerpo :is(.dos, .tres, .cuatro) > div > h5 { font: 800 .8125rem/1.3 var(--texto); text-transform: uppercase; letter-spacing: .08em; opacity: 1; margin: 0 0 8px; }
+.fila__cuerpo :is(.dos, .tres, .cuatro, .piezas) h4,
+#juego .fila__cuerpo :is(.dos, .tres, .cuatro) > div > h4,
+#juego .fila__cuerpo .dos > div > h4 { font: 400 clamp(1.7rem, 2.4vw, 2.3rem)/1.08 var(--titulo); text-decoration: none; white-space: normal; margin: 0 0 10px; }
+.fila__cuerpo :is(.dos, .tres, .cuatro) > div > p:not(.juegos):not(.cifra),
+#juego .fila__cuerpo .dos > div > p:not(.juegos) { font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.5 var(--texto); max-width: 26em; opacity: 1; }
+.fila__cuerpo :is(.dos, .tres, .cuatro) > div > h4 + h5 { margin-top: -2px; }
+/* listas: una columna, sin viñetas */
+.fila__cuerpo ul, #juego .fila[open] .fila__cuerpo ul, #juego .fila__cuerpo ul, .fila__cuerpo .dos ul { display: block !important; margin: 12px 0 0; padding: 0; }
+.fila__cuerpo li, #juego .fila[open] .fila__cuerpo ul li, #juego .fila__cuerpo ul li { display: block; padding: 0; margin: 0 0 6px; font: 500 clamp(1.05rem, 1.25vw, 1.2rem)/1.4 var(--texto); }
+.fila__cuerpo li::before, #juego .fila__cuerpo ul li::before { content: none !important; }
+/* sobre celeste el texto va en azul */
+#juego .fila__cuerpo [class] > div > h4, #juego .fila__cuerpo [class] > div > h5:first-child, #juego .fila__cuerpo .suelto { color: var(--azul); }
+#juego .fila__cuerpo .suelto { font: 400 clamp(1.5rem, 2.1vw, 2rem)/1.15 var(--titulo); margin: 8px 0 24px; }
+#juego .fila__cuerpo h5 { margin-top: 26px; }
+/* estudios: volanta + frase, sin línea */
+.fila__cuerpo .estudios { margin-top: 44px; padding-top: 0; }
+/* El proyecto: piezas en filas, título a la izquierda */
+.proyecto .piezas > div { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px var(--gap-col); padding: 18px 0; }
+.proyecto .piezas h4 { grid-column: 1 / span 3; grid-row: 1 / span 2; }
+.proyecto .piezas p { grid-column: 4 / span 7; font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.5 var(--texto); }
+.proyecto .piezas > div:nth-child(1) h4 { color: var(--naranja); }
+.proyecto .piezas > div:nth-child(2) h4 { color: var(--rosa); }
+.proyecto .piezas > div:nth-child(3) h4 { color: var(--violeta); }
+@media (max-width: 760px) {
+  .proyecto .piezas h4, .proyecto .piezas p { grid-column: 1 / -1; grid-row: auto; }
+}
+.colores .fila__cuerpo .tres h4 { white-space: nowrap; font-size: clamp(1.6rem, 2.2vw, 2.2rem); }
+@media (max-width: 760px) { .colores .fila__cuerpo .tres h4 { white-space: normal; } }
+#juego .fila__cuerpo .grande { margin-bottom: clamp(28px, 3vw, 44px); }
+#juego .fila__cuerpo .dos > div > :is(ul, p) + h5 { margin-top: 26px; }
+.fila__cuerpo .cuatro > div > h4, #juego .fila__cuerpo .cuatro > div > h4 { font-size: clamp(1.45rem, 1.85vw, 1.85rem); }
+/* v51: La app y el pie con el lenguaje de las tarjetas: texto crema, sin cajas, sin subrayados */
+.app { color: var(--crema); }
+.app .bajada { font-weight: 500; max-width: 30em; }
+.video { background: none; color: var(--crema); padding: 0; gap: 20px; }
+.video img { background: var(--crema); padding: 8px; border-radius: 14px; box-sizing: content-box; }
+.video .mano { text-decoration: none; }
+.app .nota--app { color: var(--crema); }
+.pie__lema .marca--sin { margin-inline: .1em .05em; }
+.pie__lema .marca--sin { margin-inline: .05em 0; }
+.pie__lema .marca--sin .trazo--circulo { left: -7%; width: 114%; top: 2%; height: 108%; }
+.pie__lema .trazo--circulo path { stroke-width: 4; }
