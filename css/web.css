@@ -751,3 +751,30 @@ summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .piezas > div { padding: 14px 0 16px; }
 
 .portada__lema { max-width: 36em; margin-top: 8px; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.4; }
+
+/* ---------- v48 ---------- */
+/* tarjetas de tipología: el nombre entra entero aunque la tarjeta se achique al abrir otra */
+.tipo { container-type: inline-size; }
+.tipo__nombre { font-size: min(clamp(1.6rem, 2.9vw, 2.9rem), 14cqi); white-space: nowrap; }
+@media (max-width: 760px) { .tipo__nombre { font-size: 2rem; } }
+/* filas desplegables: al pasar el mouse el texto cambia de color, para que se note que se tocan */
+.fila > summary .fila__titulo, .fila > summary .fila__sobre { transition: color .15s ease; }
+.fila > summary:hover .fila__titulo, .fila > summary:hover .fila__sobre { color: var(--rosa); }
+#juego .fila > summary:hover .fila__titulo, #juego .fila > summary:hover .fila__sobre { color: var(--violeta, #6E44FF); }
+/* mitos: tarjetas más grandes y de colores, con menos recorrido de scroll */
+.anillo { height: 240vh; }
+.anillo__t { width: clamp(320px, 38vw, 540px); margin-left: calc(clamp(320px, 38vw, 540px) / -2); padding: clamp(26px, 3vw, 44px); }
+.anillo__t.abierta { width: clamp(340px, 46vw, 660px); margin-left: calc(clamp(340px, 46vw, 660px) / -2); }
+.anillo__frase { font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.2; }
+.anillo__t small, .anillo__t--mito small { color: var(--azul); font-weight: 800; }
+.anillo__t:nth-child(5n+1) { background: var(--rosa); }
+.anillo__t:nth-child(5n+2) { background: var(--amarillo); }
+.anillo__t:nth-child(5n+3) { background: var(--celeste); }
+.anillo__t:nth-child(5n+4) { background: var(--naranja); }
+.anillo__t:nth-child(5n) { background: var(--crema); }
+.anillo__frase { text-wrap: balance; }
+/* El proyecto: la frase sube, más cerca de las imágenes */
+.collage { padding-bottom: 24px; }
+.collage figcaption { margin-top: 0; }
+.collage figcaption { margin-top: calc(-1 * clamp(24px, 4.5vw, 70px)); position: relative; z-index: 5; }
+.collage figcaption .marca { margin-right: .12em; }

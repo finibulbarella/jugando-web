@@ -34,6 +34,15 @@ def sacar(n):
     return bool(re.match(r'(PARED|PISO|Pared|Paredes|Piso|Vereda|Muro)', n)) or 'referencia' in n.split('__')[0].lower()
 
 
+# partes de la señalética: la placa (nube con su sticker) y la tipología (pieza 3D, cartel colgante,
+# personajes y sus bulones). En el mapa se ubican aparte del juego.
+def parte(n):
+    if n.startswith(('Placa_nube', 'SENALETICA')): return 'placa'
+    if re.match(r'(Carteles_-_|Personajes_-_|Exploracion_-_|Ingenio_-_|Fisico_-_|Sensorial_-_|Bulones_y_tornillos_inox(__|$))', n): return 'tipo'
+    if n.startswith(('LINEAS', 'DIBUJOS')): return 'lineas'
+    return ''
+
+
 def leer(path):
     d = os.path.dirname(path); base = os.path.splitext(os.path.basename(path))[0]
     kd, tex = {}, {}; cur = None
@@ -253,12 +262,12 @@ def convertir(gid, raiz, repo):
     for k, ob in enumerate(OBJ):
         t = tex.get(ob['mt'])
         c = hexa(kd.get(ob['mt'], (0.5, 0.5, 0.5)))
-        por[(c, 'h' if ob['o'].startswith('Banco_de_hormigon') else '', asig.get(k), t)].append(ob['T'])
+        por[(c, 'h' if ob['o'].startswith('Banco_de_hormigon') else '', asig.get(k), t, parte(ob['o']))].append(ob['T'])
     n0 = sum(len(t) for l in por.values() for t in l)
     # se simplifica cada pieza por separado: así los caños finos no desaparecen al lado de piezas muy densas
     CHICO = 600
-    chicos = sum(len(t) for (c, h, g, tx), l in por.items() if not tx for t in l if len(t) <= CHICO)
-    grandes = sum(len(t) for (c, h, g, tx), l in por.items() if not tx for t in l if len(t) > CHICO)
+    chicos = sum(len(t) for (c, h, g, tx, pt), l in por.items() if not tx for t in l if len(t) <= CHICO)
+    grandes = sum(len(t) for (c, h, g, tx, pt), l in por.items() if not tx for t in l if len(t) > CHICO)
     razon = min(1.0, max(0.03, (BUDGET - chicos) / max(1, grandes)))
 
     def soldar(T):
@@ -282,7 +291,7 @@ def convertir(gid, raiz, repo):
         return v, t
 
     P = []
-    for (c, tag, gg, tx), l in por.items():
+    for (c, tag, gg, tx, pt), l in por.items():
         if tx:
             T = np.concatenate(l)
             # cada esquina con su uv: vértices sin soldar
@@ -290,25 +299,28 @@ def convertir(gid, raiz, repo):
             u, inv = np.unique(pares, axis=0, return_inverse=True)
             v = V[u[:, 0]]; uv = VT[u[:, 1]] if (u[:, 1] >= 0).all() else np.zeros((len(u), 2))
             t = inv.reshape(-1, 3)
-            P.append(((c, tag, gg, tx), v, t, uv))
+            P.append(((c, tag, gg, tx, pt), v, t, uv))
             continue
         vs, ts, off = [], [], 0
         for T in l:
             v, t = simplificar(*soldar(T))
             vs.append(v); ts.append(t + off); off += len(v)
-        P.append(((c, tag, gg, None), np.concatenate(vs), np.concatenate(ts), None))
+        P.append(((c, tag, gg, None, pt), np.concatenate(vs), np.concatenate(ts), None))
     W = MP(np.concatenate([v for _, v, _, _ in P]))
     mn = W.min(0); mx = W.max(0); span = np.where(mx - mn < 1e-9, 1, mx - mn)
     os.makedirs(os.path.join(repo, 'assets/juegos/tex'), exist_ok=True)
     meshes = []
-    for (c, tag, gg, tx), v, t, uv in P:
+    cajas = collections.defaultdict(list)
+    for (c, tag, gg, tx, pt), v, t, uv in P:
         w = MP(v)
+        cajas[pt or 'juego'].append(w)
         q = np.round((w - mn) / span * 65535).astype('<u2')
         b = 32 if len(w) > 65535 else 16
         ti = t[:, [0, 2, 1]].astype('<u4' if b == 32 else '<u2')  # el cambio de ejes invierte el giro
         dd = {'c': c, 'b': b, 'p': base64.b64encode(q.tobytes()).decode(), 'i': base64.b64encode(ti.tobytes()).decode()}
         dd['m'] = 'pead' if tag else acabado(tuple(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)))
         dd['g'] = gg
+        if pt: dd['k'] = pt
         if tx:
             nombre = gid + '-' + os.path.splitext(tx)[0].replace('_', '-').lower()
             textura(os.path.join(d, tx), os.path.join(repo, 'assets/juegos/tex', nombre + '.webp'), 1024 if 'placa' in tx else 512)
@@ -316,7 +328,9 @@ def convertir(gid, raiz, repo):
             dd['u'] = base64.b64encode(np.round(np.clip(uv, 0, 1) * 65535).astype('<u2').tobytes()).decode()
             dd['m'] = 'pead'
         meshes.append(dd)
-    out = {'min': r3(mn), 'max': r3(mx), 'meshes': meshes, 'groups': GR, 'stickers': []}
+    out = {'min': r3(mn), 'max': r3(mx), 'meshes': meshes, 'groups': GR, 'stickers': [],
+           # cajas de cada parte (juego, placa, tipo, lineas), para ubicarlas en el mapa
+           'partes': {k: [r3(np.concatenate(l).min(0)), r3(np.concatenate(l).max(0))] for k, l in cajas.items()}}
     s = json.dumps(out, separators=(',', ':'))
     open(os.path.join(repo, 'assets/juegos', gid + '.json'), 'w').write(s)
     print(gid, 'tris', n0, '->', sum(len(t) for _, _, t, _ in P), 'MB', round(len(s) / 1e6, 2), 'caja', r3(mn), r3(mx),

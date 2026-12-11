@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jugando · hay juego en el camino</title>
 <link rel="icon" href="assets/img/logo.svg">
-<link rel="stylesheet" href="css/mapa.css">
-<link rel="stylesheet" href="css/web.css?v=48">
+<link rel="stylesheet" href="css/mapa.css?v=49">
+<link rel="stylesheet" href="css/web.css?v=49">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,7 +75,7 @@
   <div class="tipo__cuerpo" id="tipo-fisico" hidden>
     <p class="tipo__lema">Trepar, saltar y moverse por la vereda</p>
     <p>Juegos para trepar, saltar y hacer equilibrio.</p>
-    <ul class="tipo__juegos"><li><button type="button" class="nombre-juego" data-juego="a-ver-si-llego">A ver si llego</button></li><li><button type="button" class="nombre-juego" data-juego="paso-a-paso">Paso a paso</button></li><li><button type="button" class="nombre-juego" data-juego="trepa-trepa">Trepa trepa</button></li><li><button type="button" class="nombre-juego" data-juego="arriba-y-abajo">Arriba y abajo</button></li><li><button type="button" class="nombre-juego" data-juego="paso-a-nivel">Paso a nivel</button></li></ul>
+    <ul class="tipo__juegos"><li><button type="button" class="nombre-juego" data-juego="a-ver-si-llego">A ver si llego</button></li><li><button type="button" class="nombre-juego" data-juego="paso-a-paso">Paso a paso</button></li><li><button type="button" class="nombre-juego" data-juego="trepa-trepa">Trepa trepa</button></li><li><button type="button" class="nombre-juego" data-juego="arriba-y-abajo">Seguí que llegás</button></li><li><button type="button" class="nombre-juego" data-juego="paso-a-nivel">Paso a nivel</button></li></ul>
   </div>
 </article><article class="tipo ingenio">
   <h3><button type="button" class="tipo__boton" aria-expanded="false" aria-controls="tipo-ingenio">
@@ -117,8 +117,7 @@
   <aside id="ficha" class="ficha" aria-labelledby="ficha-nombre" hidden>
     <button type="button" class="ficha__cerrar" aria-label="Cerrar la ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6 19 18M18 5 6 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button>
     <div class="ficha__rueda">
-      <img class="ficha__tipo" alt="">
-      <h3 id="ficha-nombre"></h3>
+      <div class="ficha__cabeza"><img class="ficha__tipo" alt=""><h3 id="ficha-nombre"></h3></div>
       <p class="ficha__como"></p>
       <figure class="ficha__foto"><img class="ficha__render" alt=""></figure>
       <h4>¿Qué aporta?</h4>
@@ -242,10 +241,10 @@
   </div>
   <figure class="collage">
     <div class="collage__caja">
-      <div class="collage__fotos"><img src="assets/fichas/banco-loco.webp" alt="Zig zag instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/gira-gira.webp" alt="Gira gira instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/paso-a-paso.webp" alt="Paso a paso instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/toca-toca.webp" alt="Toca toca instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/a-ver-si-llego.webp" alt="A ver si llego instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/va-y-viene.webp" alt="Va y viene instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/arriba-y-abajo.webp" alt="Arriba y abajo instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/dalo-vuelta.webp" alt="Dalo vuelta instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/donde-esta.webp" alt="¿Dónde está? instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/me-escuchas.webp" alt="¿Me escuchás? instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/paso-a-nivel.webp" alt="Paso a nivel instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/por-aca-pasa.webp" alt="Por acá pasa instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/ta-te-tu.webp" alt="Ta te tú instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/trepa-trepa.webp" alt="Trepa trepa instalado en la vereda" loading="lazy" width="1600" height="519"></div>
+      <div class="collage__fotos"><img src="assets/fichas/banco-loco.webp" alt="Zig zag instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/gira-gira.webp" alt="Gira gira instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/paso-a-paso.webp" alt="Paso a paso instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/toca-toca.webp" alt="Toca toca instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/a-ver-si-llego.webp" alt="A ver si llego instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/va-y-viene.webp" alt="Va y viene instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/arriba-y-abajo.webp" alt="Seguí que llegás instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/dalo-vuelta.webp" alt="Dalo vuelta instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/donde-esta.webp" alt="¿Dónde está? instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/me-escuchas.webp" alt="¿Me escuchás? instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/paso-a-nivel.webp" alt="Paso a nivel instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/por-aca-pasa.webp" alt="Por acá pasa instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/ta-te-tu.webp" alt="Ta te tú instalado en la vereda" loading="lazy" width="1600" height="519"><img src="assets/fichas/trepa-trepa.webp" alt="Trepa trepa instalado en la vereda" loading="lazy" width="1600" height="519"></div>
       <img class="collage__suelto collage__suelto--estrella" src="assets/rec/estrella.webp" alt="" loading="lazy" style="--x:51.15%;--y:5.19%;--w:9.06%;rotate:0deg"><img class="collage__suelto collage__suelto--corazon" src="assets/rec/corazon.webp" alt="" loading="lazy" style="--x:0.02%;--y:70.53%;--w:7.99%;rotate:-16deg"><img class="collage__suelto collage__suelto--sol" src="assets/rec/sol.webp" alt="" loading="lazy" style="--x:51.15%;--y:41.53%;--w:11.36%;rotate:0deg"><img class="collage__suelto collage__suelto--nube" src="assets/rec/nube.webp" alt="" loading="lazy" style="--x:96.30%;--y:62.44%;--w:15.89%;rotate:4deg"><img class="collage__suelto collage__suelto--flor" src="assets/rec/flor.webp" alt="" loading="lazy" style="--x:41.92%;--y:62.60%;--w:11.36%;rotate:10deg"><img class="collage__suelto collage__suelto--lluvia" src="assets/rec/lluvia-amarilla.webp" alt="" loading="lazy" style="--x:1.04%;--y:7.94%;--w:8.97%;rotate:0deg"><img class="collage__suelto collage__suelto--arcoiris" src="assets/rec/arcoiris.webp" alt="" loading="lazy" style="--x:12.05%;--y:38.78%;--w:12.70%;rotate:-8deg">
     </div>
-    <figcaption>El camino invita a jugar.</figcaption>
+    <figcaption>El camino invita a <span class="marca marca--sin" style="--trazo:var(--amarillo)">jugar<svg class="trazo trazo--circulo" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M214 22C150 4 66 10 30 40C-4 70 20 112 92 124C170 137 268 118 286 78C302 42 252 14 176 14C140 14 104 20 84 30"/></svg></span>.</figcaption>
   </figure>
   <div class="filas"><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">El problema</span>¿Dónde juegan hoy los chicos?</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo"><p class="grande">En barrios densos como Balvanera hay poco espacio verde y mucho tránsito. Los chicos casi siempre van acompañados y el juego se desplaza a lugares programados y a las pantallas. Los adultos, con poco tiempo, eligen el camino más rápido.</p></div></details><details class="fila "><summary><span class="fila__titulo"><span class="fila__sobre">La propuesta</span>Un sistema de juego en el recorrido</span><svg class="abre" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c4 5 8 10 12 13 5-4 9-9 13-15" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fila__cuerpo">
  <p class="grande">Cuatro piezas que trabajan juntas. La fachada es nuestro límite: los juegos se apoyan en ella, sin invadir la calle.</p>
@@ -291,9 +290,9 @@
 </footer>
 
 <script src="js/vendor/three.min.js" defer></script>
-<script src="js/visor.js?v=48" defer></script>
-<script src="js/datos.js?v=48" defer></script>
-<script src="js/mapa.js?v=48" defer></script>
+<script src="js/visor.js?v=49" defer></script>
+<script src="js/datos.js?v=49" defer></script>
+<script src="js/mapa.js?v=49" defer></script>
 <script src="js/tipos3d.js" defer></script>
 <script src="js/web.js" defer></script>
 </body>

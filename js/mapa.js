@@ -150,6 +150,36 @@
       if (k.length !== I.count) o.geometry.setIndex(k);
     });
   }
+  /* detrás de cada juego, su placa y su tipología: pared lisa. Se sacan ventanas, puertas, rejas y zócalo
+     de ese tramo de la planta baja y se pone un paño del color de la fachada */
+  const PAREDES = ['b5654a', 'e3d3bb', 'efe6d8', 'dccfbd', 'e9dfcd', 'e7d9c4', 'b9654a'];
+  function tapar(edificios, alto, lado, [x0, x1, y1, tramos]) {
+    const a = lado * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), v = new T.Vector3();
+    edificios.traverse(o => {
+      if (!o.isMesh || PAREDES.includes(o.material.color.getHexString())) return;
+      const P = o.geometry.attributes.position, I = o.geometry.index, k = [];
+      for (let t = 0; t < I.count; t += 3) {
+        let X = 0, Y = 0, Z = 0, arriba = 0;
+        for (let e = 0; e < 3; e++) {
+          v.fromBufferAttribute(P, I.getX(t + e));
+          X += v.x * c - v.z * s; Y += v.y; Z += v.x * s + v.z * c; arriba = Math.max(arriba, v.y);
+        }
+        X /= 3; Y /= 3; Z /= 3;
+        /* el zócalo queda: es el mismo de toda la cuadra */
+        const dentro = arriba > 0.32 && X > x0 && X < x1 && Y > ACERA - 0.01 && Y < y1 && Z > FACHADA - 1.5 && Z < FACHADA + 0.6;
+        if (!dentro) k.push(I.getX(t), I.getX(t + 1), I.getX(t + 2));
+      }
+      if (k.length !== I.count) o.geometry.setIndex(k);
+    });
+    for (const [a0, a1, color] of tramos) {
+      const g = new T.Group(), h = y1 - ACERA;
+      const p = new T.Mesh(new T.PlaneGeometry(a1 - a0 + 0.004, h), new T.MeshStandardMaterial({ color, roughness: 0.92, flatShading: true }));
+      p.position.set((a0 + a1) / 2, ACERA + h / 2, FACHADA - 0.005);
+      p.receiveShadow = true;
+      g.rotation.y = a; g.add(p);
+      alto.add(g);
+    }
+  }
   async function ciudad() {
     const r = await fetch('assets/ciudad.json');
     if (!r.ok) throw new Error('ciudad');
@@ -193,6 +223,7 @@
           alto.add(g);
         }
       }
+      for (const m of JUEGOS) if (m.tipo === clave && m.tapa) tapar(edificios, alto, (m.lado + M.vuelta) % 4, m.tapa);
       autos(clave, alto, protos);
       escena.add(alto);
       manzanas[clave] = { alto, edificios };
@@ -267,6 +298,7 @@
     if (m.cargando) return m.cargando;
     return m.cargando = m.j.armar().then(() => {
       m.j.listo = true;
+      for (const [k, g] of Object.entries(m.j.partes || {})) if (m.off && m.off[k]) g.position.add(m.off[k]);
       if (m.id === 'segui') m.j.raiz.add(copasSegui(m.j));
       m.nube = puntosDe(m.j, false);
       m.j.raiz.updateMatrixWorld(true);
@@ -274,17 +306,19 @@
       pedirCuadro();
     }).catch(e => { console.error(e); m.cargando = null; });
   }
+  /* los juegos de pared van un pelo delante del zócalo, así sus rayas pintadas no se esconden */
+  const PANO = FACHADA + 0.04;
   function ubicar() {
     for (const m of JUEGOS) {
-      const j = m.j, medio = j.medio, lado = (m.lado + MANZANAS[m.tipo].vuelta) % 4;
+      const j = m.j, medio = j.medio, lado = (m.lado + MANZANAS[m.tipo].vuelta) % 4, P = m.partes;
       /* la altura es la del modelo de Rhino: su cero es la vereda */
       const y = ACERA + j.centro.y + 0.004;
-      /* 'pared': el origen del modelo queda sobre la fachada; 'vereda': el modelo en el medio de la vereda */
-      const f = (m.sale ?? 0) + (m.donde === 'pared' ? FACHADA + j.centro.z
-        : m.fz !== undefined ? m.fz
-        : m.donde === 'borde' ? A - 0.3 - medio.z
-        : m.donde === 'raya' ? A - 0.12 - (m.atras ?? 0)
-        : m.donde === 'muro' ? FACHADA + 0.8 - (j.centro.z - medio.z) : (FACHADA + A) / 2);
+      /* el juego (sin placa ni tipología): contra la pared, al borde de la vereda o en el medio */
+      const zj0 = Math.min(P.juego[2], (P.lineas || P.juego)[2]), zj1 = Math.max(P.juego[5], (P.lineas || P.juego)[5]);
+      const f = m.donde === 'pared' ? PANO + 0.002 + j.centro.z
+        : m.donde === 'borde' ? A - 0.16 - (zj1 - j.centro.z)
+        : m.donde === 'medio' ? (FACHADA + A) / 2 - ((zj0 + zj1) / 2 - j.centro.z)
+        : (FACHADA + A) / 2;
       let pos = aMundo(lado, m.x, y, f), giroJ = lado * Math.PI / 2 + (m.volver ? Math.PI : 0);
       if (m.donde === 'ochava') {
         /* en la esquina: sobre el arco de la ochava, mirando en diagonal hacia la calle */
@@ -296,17 +330,31 @@
       j.raiz.rotation.y = giroJ;
       escena.add(j.raiz);
       j.raiz.updateMatrixWorld(true);
-      m.b = m.tipo; m.f = f; m.s = lado * Q + m.x;
-      if (m.donde === 'ochava') { m.s = lado * Q + B + ARCO / 2; m.f = VEREDA + 3.5; }
-      if (m.donde === 'ochava') quitarPuertas(pos, 6);
-      /* la caja y los puntos salen de las medidas, el modelo todavía no se bajó */
+      /* placa y tipología: sobre la fachada, a un costado del juego (en coordenadas del modelo) */
+      const atras = m.donde === 'ochava' ? 0 : PANO + 0.002 - (f - j.centro.z);
+      m.off = {
+        placa: new T.Vector3(m.placa ?? 0, 0, atras),
+        tipo: new T.Vector3(m.tipoX ?? 0, m.tipoY ?? 0, atras),
+        lineas: new T.Vector3(0, 0.006, 0.002)
+      };
+      m.b = m.tipo; m.f = f;
+      /* la caja de todo: juego, rayas, placa y tipología ya corridas */
       const esquinas = [];
-      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
-        esquinas.push(j.raiz.localToWorld(new T.Vector3(sx * medio.x, sy * medio.y, sz * medio.z)));
+      for (const [k, c] of Object.entries(P)) {
+        const o = m.off[k] || new T.Vector3();
+        for (const sx of [0, 3]) for (const sy of [1, 4]) for (const sz of [2, 5]) {
+          esquinas.push(j.raiz.localToWorld(new T.Vector3(c[sx] - j.centro.x + o.x, c[sy] - j.centro.y + o.y, c[sz] - j.centro.z + o.z)));
+        }
       }
       const caja = new T.Box3().setFromPoints(esquinas);
-      m.ancho = medio.x * 2; m.alto = caja.max.y;
-      m.centro = j.raiz.position.clone();
+      const costado = aMundo(lado, 1, 0, 0);
+      const xs = esquinas.map(e => e.clone().sub(centroDe(m.tipo)).dot(costado));
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      m.ancho = x1 - x0; m.alto = caja.max.y;
+      m.s = lado * Q + (x0 + x1) / 2;
+      if (m.donde === 'ochava') { m.s = lado * Q + B + ARCO / 2; m.f = VEREDA + 3.5; m.ancho = medio.x * 2; }
+      if (m.donde === 'ochava') quitarPuertas(pos, 6);
+      m.centro = caja.getCenter(new T.Vector3()).setY(j.raiz.position.y);
       m.normal = new T.Vector3(Math.sin(giroJ), 0, Math.cos(giroJ)).multiplyScalar(m.volver ? -1 : 1);
       m.caja = caja.expandByScalar(0.12);
       m.nube = esquinas;
@@ -363,7 +411,7 @@
     const aire = conFicha ? 1.2 : vertical() ? 1.1 : W < 1000 ? 1.5 : 1.3;
     /* con la ficha abajo, el juego tiene que entrar en el tercio de arriba */
     const altoLibre = conFicha && fichaAbajo() ? 0.27 : 1;
-    const pared = !['vereda', 'borde', 'raya'].includes(m.donde);
+    const pared = !['vereda', 'borde', 'raya', 'medio'].includes(m.donde);
     const margen = altoLibre < 1 ? 0.5 : pared ? 0.8 : 1.3;
     const dist = Math.max(ancho * aire / (2 * th), (m.alto + margen) / (2 * tv * altoLibre), m.ancho < 1.2 ? 2.4 : pared ? 3 : 4);
     return { dist, desvio, altura: m.alto * 0.62, picado: estrecho ? m.angosto[1] : m.alto3d, fondo: m.f - VEREDA };
@@ -919,8 +967,8 @@
   }
   $('#barrio').addEventListener('wheel', e => {
     if (ficha.contains(e.target)) return;
-    /* con las cuatro manzanas a la vista la rueda baja o sube la página; el pellizco (o ctrl) y, ya de cerca, la rueda hacen zoom */
-    if (!e.ctrlKey && ficha.hidden && e.deltaY > 0 && (viaje ? viaje.z1 : vista.z) < 0.02) return;
+    /* con las cuatro manzanas a la vista la rueda solo baja o sube la página (para acercarse: tocar una manzana o una tipología); el pellizco (o ctrl) y, ya de cerca, la rueda hacen zoom */
+    if (!e.ctrlKey && ficha.hidden && (viaje ? viaje.z1 : vista.z) < 0.02) return;
     e.preventDefault();
     if (!ficha.hidden) cerrar();
     /* el pellizco del trackpad llega como rueda con la tecla ctrl y valores chicos */

@@ -188,7 +188,13 @@ const Visor = (() => {
         }
         const malla = new T.Mesh(geo, mat);
         malla.castShadow = true; malla.receiveShadow = true;
-        if (p) { malla.userData.pieza = m.g; p.nodo.add(malla); } else this.raiz.add(malla);
+        if (p) { malla.userData.pieza = m.g; p.nodo.add(malla); }
+        else if (m.k) {
+          /* placa, tipología y rayas pintadas van en su propio grupo: en el mapa se ubican aparte */
+          this.partes = this.partes || {};
+          if (!this.partes[m.k]) this.raiz.add(this.partes[m.k] = new T.Group());
+          this.partes[m.k].add(malla);
+        } else this.raiz.add(malla);
       }
 
       await Promise.all(d.stickers.map(async s => {
