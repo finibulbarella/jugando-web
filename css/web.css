@@ -826,3 +826,57 @@ summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .pie__lema .marca--sin { margin-inline: .05em 0; }
 .pie__lema .marca--sin .trazo--circulo { left: -7%; width: 114%; top: 2%; height: 108%; }
 .pie__lema .trazo--circulo path { stroke-width: 4; }
+/* v52: la frase de cada tipología en una sola línea, mismo tamaño en las 4 */
+.tipo__lema { white-space: nowrap; text-wrap: nowrap; font-size: min(clamp(1.05rem, 1.4vw, 1.35rem), 3.9cqi); }
+@media (max-width: 760px) { .tipo__lema { white-space: normal; text-wrap: pretty; font-size: 1.2rem; } }
+/* v52: el contenido de las filas sigue la grilla de 12 columnas de la web
+   bajada y notas: col 1–8 · dos bloques: 1–6 / 7–12 · tres: de a 4 · cuatro: de a 3 · título siempre pegado a su texto */
+.fila__cuerpo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-col); row-gap: 0; align-items: start; }
+.fila__cuerpo > * { grid-column: 1 / -1; min-width: 0; }
+.fila__cuerpo > p, .fila__cuerpo > p.grande, .fila__cuerpo .grande { grid-column: 1 / span 8; max-width: none !important; text-wrap: pretty; }
+.fila__cuerpo .grande, .fila__cuerpo > p.grande, #juego .fila__cuerpo .grande { font: 400 clamp(1.05rem, 1.3vw, 1.2rem)/1.5 var(--texto); margin: 0 0 32px; }
+.fila__cuerpo > p:not(.grande) { margin-top: 32px; }
+.fila__cuerpo > :is(.dos, .tres, .cuatro, .piezas) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: var(--gap-col); row-gap: 32px; margin: 0; }
+.fila__cuerpo > .dos > div { grid-column: span 6; }
+.fila__cuerpo > .tres > div, .fila__cuerpo > .piezas > div { grid-column: span 4; }
+.fila__cuerpo > .cuatro > div { grid-column: span 3; }
+.fila__cuerpo > .tres.estudios { margin-top: 40px; }
+.fila__cuerpo p, .fila__cuerpo li, .fila__cuerpo h4 { text-wrap: pretty; }
+/* El proyecto: cada pieza con su título arriba, pegado */
+.proyecto .fila__cuerpo .piezas > div { display: block; padding: 0; }
+.proyecto .fila__cuerpo .piezas h4 { margin: 0 0 8px; }
+.proyecto .fila__cuerpo .piezas p { max-width: none; }
+.proyecto .fila__cuerpo .piezas p + p { margin-top: 8px; }
+@media (max-width: 760px) {
+  .fila__cuerpo, .fila__cuerpo > :is(.dos, .tres, .cuatro, .piezas) { grid-template-columns: 1fr !important; }
+  .fila__cuerpo > *, .fila__cuerpo > p, .fila__cuerpo .grande, .fila__cuerpo > :is(.dos, .tres, .cuatro, .piezas) > div { grid-column: 1 / -1; }
+}
+/* v52: el final como tarjeta para padres — fondo crema, frase grande, un solo bicho, franja azul con el logo */
+.pie { background: var(--crema); color: var(--azul); padding: 0; min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; }
+.pie > .deco, .pie .franja--pie { display: none !important; }
+.pie__tarjeta { position: relative; flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-col); align-content: center; padding: clamp(48px, 9svh, 110px) var(--lado); }
+.pie__tarjeta > * { grid-column: 1 / span 8; }
+.pie__nota { position: static; max-width: none; color: var(--rosa); font: 700 clamp(1.05rem, 1.4vw, 1.35rem)/1.3 var(--texto); margin: 0 0 18px; }
+.pie__lema { color: var(--rosa); font: 400 clamp(3rem, min(7.4vw, 14svh), 8.6rem)/1 var(--titulo); max-width: none; margin: 0; }
+.pie__lema .marca--sin { color: var(--rosa); }
+.pie__texto { grid-column: 1 / span 5; color: var(--azul); font: 400 clamp(1.05rem, 1.3vw, 1.2rem)/1.5 var(--texto); max-width: none; margin: 28px 0 0; text-wrap: pretty; }
+.pie__bicho { grid-column: 10 / span 3; grid-row: 1 / span 3; align-self: end; justify-self: end; width: 100%; max-width: 260px; height: auto; rotate: 6deg; }
+.pie__abajo, .pie__texto + .pie__abajo { margin: 0; padding: 14px var(--lado); background: var(--azul); color: var(--crema); }
+.pie__abajo p { align-items: center; }
+.pie__logo { height: 30px; width: auto; margin-right: auto; }
+.pie__abajo p strong { margin-right: 24px; }
+@media (max-width: 760px) {
+  .pie { min-height: 0; }
+  .pie__tarjeta { grid-template-columns: 1fr; padding-block: 64px 48px; }
+  .pie__tarjeta > *, .pie__texto { grid-column: 1; }
+  .pie__lema { margin-top: 0; }
+  .pie__bicho { grid-row: auto; width: 130px; margin-top: 28px; justify-self: end; }
+  .pie__abajo p { gap: 8px 16px; }
+}
+/* La app: la pregunta la dice el bicho, al lado de los celulares */
+.app__dice { position: absolute; right: 6%; top: 2%; max-width: 16em; margin: 0; color: var(--crema); font: 600 clamp(1rem, 1.3vw, 1.25rem)/1.3 "Shantell Sans", cursive; rotate: -4deg; text-align: right; z-index: 2; }
+.celu-bicho { top: 14%; }
+@media (max-width: 760px) { .app__dice { position: static; text-align: left; margin: 0 var(--lado) 12px; } }
+.fila__cuerpo :is(.dos, .tres, .cuatro) > div > p:not(.juegos):not(.cifra), #juego .fila__cuerpo .dos > div > p:not(.juegos) { max-width: none; }
+.app__dice { right: 12%; top: 5%; }
+@media (max-width: 760px) { .fila__cuerpo > *, .fila__cuerpo > :is(.dos, .tres, .cuatro, .piezas) > div { grid-column: 1 / -1 !important; } }
