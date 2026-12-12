@@ -1112,3 +1112,31 @@ section#juego .fila__cuerpo > .tres.cifras > div > p.cifra { color: var(--k2) !i
 
 /* v66 — Juego libre / Actividad dirigida: listas en regular */
 section#juego .fila__cuerpo > .dos > div > ul li { font-weight: 400 !important; }
+
+/* v67 — tipologías: al abrir una tarjeta nada cambia de tamaño ni de lugar.
+   La pieza y el nombre quedan iguales y a la misma altura que en las otras tarjetas;
+   la info se suma a la derecha en una columna de ancho fijo. */
+@media (min-width: 761px) {
+  .tipos { --info: clamp(300px, 26vw, 420px); }
+  .tipo { flex: 1 1 0 !important; }
+  .tipo.abierto {
+    flex: 0 0 calc((100% - 3 * clamp(10px, 1.4vw, 20px) - var(--info)) / 4 + var(--info)) !important;
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--info); align-items: stretch;
+  }
+  .tipo__nombre, .tipo.abierto .tipo__nombre { font-size: clamp(1.5rem, 2.15vw, 2.4rem) !important; }
+  .tipo__forma, .tipo__3d { width: min(190px, 76%); }
+  .tipo.abierto .tipo__boton { height: auto; align-content: center; gap: clamp(4px, 1.3svh, 12px);
+    padding-block: clamp(8px, 1.8svh, 28px) clamp(8px, 1.8svh, 24px) !important; }
+  .tipo.abierto .tipo__cuerpo { padding: clamp(20px, 2.2vw, 32px) clamp(22px, 2.2vw, 32px) clamp(20px, 2.2vw, 32px) 0; justify-content: center; gap: 10px; }
+  .tipo.abierto .tipo__lema { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.2 var(--texto) !important; }
+}
+@media (min-width: 761px) {
+  .tipo__boton { flex: 1 1 auto !important; align-content: center !important; }
+  .tipo.abierto { column-gap: clamp(16px, 1.8vw, 28px); }
+  .tipo.abierto .tipo__boton { height: 100%; padding-inline: 12px 0 !important; }
+}
+@media (min-width: 761px) {
+  .tipo > h3 { flex: 1 1 auto; display: flex; margin: 0; }
+  .tipo > h3 > .tipo__boton { height: auto; }
+}
+@media (min-width: 761px) { .tipo__forma, .tipo__3d { width: clamp(120px, 10vw, 190px) !important; } }
