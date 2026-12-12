@@ -159,7 +159,7 @@
     const mitos = [...document.querySelectorAll('.mitos .mito')].map(d => ({
       tipo: 'Mito', num: 'Mito',
       frase: (d.querySelector('.mito__frase').childNodes[1]?.textContent || '').trim(),
-      saber: d.querySelector('.mito__saber')?.textContent || ''
+      saber: d.querySelector('.mito__saber p')?.innerHTML || d.querySelector('.mito__saber')?.textContent || ''
     }));
     const datos = mitos;
     const n = datos.length; if (!n) return;
@@ -171,7 +171,7 @@
       t.innerHTML = '<small></small><span class="anillo__frase"></span><span class="anillo__saber"></span>';
       t.querySelector('small').textContent = d.num;
       t.querySelector('.anillo__frase').textContent = d.frase.trim();
-      t.querySelector('.anillo__saber').textContent = d.saber.trim();
+      t.querySelector('.anillo__saber').innerHTML = d.saber.trim();
       t.addEventListener('click', () => {
         if (i !== activa) { irA(i); return; }
         t.classList.toggle('abierta'); pintar();
@@ -219,12 +219,12 @@
   /* ideas: galería elástica */
   (() => {
     const caja = $('.consejos'); if (!caja) return;
-    const ideas = [...caja.querySelectorAll('.consejo')].map(d => [d.querySelector('.consejo__n')?.textContent || '', d.querySelector('.consejo__t')?.textContent || '', d.querySelector('p')?.textContent || '']);
+    const ideas = [...caja.querySelectorAll('.consejo')].map(d => [d.querySelector('.consejo__n')?.textContent || '', d.querySelector('.consejo__t')?.textContent || '', d.querySelector('p')?.innerHTML || '']);
     const el = document.createElement('div'); el.className = 'elastico';
     const ps = ideas.map(([n, t, s], i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'el__p';
       b.innerHTML = '<span class="el__n"></span><span class="el__t"></span><span class="el__s"></span>';
-      b.querySelector('.el__n').textContent = n; b.querySelector('.el__t').textContent = t; b.querySelector('.el__s').textContent = s;
+      b.querySelector('.el__n').textContent = n; b.querySelector('.el__t').textContent = t; b.querySelector('.el__s').innerHTML = s;
       const abrir = () => ps.forEach(x => x.classList.toggle('on', x === b));
       b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) abrir(); });
       b.addEventListener('click', abrir); b.addEventListener('focus', abrir);
