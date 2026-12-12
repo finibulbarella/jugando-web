@@ -322,8 +322,7 @@
       if (m.j.partes && m.j.partes.lineas) m.j.partes.lineas.traverse(o => {
         if (!o.isMesh) return;
         o.material = o.material.clone();
-        Object.assign(o.material, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
-        o.renderOrder = 2;
+        Object.assign(o.material, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
       });
       if (m.id === 'segui') m.j.raiz.add(copasSegui(m.j));
       pegarALaPared(m);
@@ -362,7 +361,7 @@
       m.off = {
         placa: new T.Vector3(m.placa ?? 0, 0, atras),
         tipo: new T.Vector3(m.tipoX ?? 0, m.tipoY ?? 0, atras),
-        lineas: new T.Vector3(0, 0.012, 0.004)
+        lineas: new T.Vector3(0, 0.003, 0.002)
       };
       m.b = m.tipo; m.f = f; m.giroJ = giroJ; m.ladoR = lado;
       /* la caja de todo: juego, rayas, placa y tipología ya corridas */
@@ -440,6 +439,14 @@
       if (t.min.x > der + AIRE) j.partes.tipo.position.x -= t.min.x - der - AIRE;
       else if (t.max.x < izq - AIRE) j.partes.tipo.position.x += izq - AIRE - t.max.x;
       j.partes.tipo.updateMatrixWorld(true);
+    }
+    /* las rayas pintadas en la pared van sobre la pared, no flotando delante */
+    if (m.donde === 'pared' && j.partes && j.partes.lineas) {
+      const c = enRaiz([j.partes.lineas]);
+      if (c.max.y - c.min.y > 0.05) {
+        const menor = menorHueco(c);
+        if (isFinite(menor) && menor > 0.004) { j.partes.lineas.position.z -= menor - 0.003; j.partes.lineas.updateMatrixWorld(true); }
+      }
     }
     for (const k of ['placa', 'tipo']) {
       const g = j.partes && j.partes[k]; if (!g) continue;
