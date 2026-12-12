@@ -177,5 +177,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha.plaza .ficha__foto img { object-fit: cover; }
 .ficha dl[hidden], .ficha .ficha__tipos[hidden], .ficha .ficha__tipo[hidden] { display: none !important; }
 .ficha.plaza .ficha__foto { margin: 14px 0 18px; }
-.ficha.plaza .ficha__pasos { margin-top: 10px; }
+.ficha.plaza .ficha__pasos { margin-top: 0; padding-top: 2px; }
 .ficha .ficha__aporta[hidden] { display: none !important; }
