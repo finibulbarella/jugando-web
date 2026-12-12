@@ -167,3 +167,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha dd { font-weight: 400 !important; }
 /* la plaza: las cuatro tipologías juntas, en azul */
 .cartel.plaza { --fondo: var(--azul, #003e55); --sobre: var(--crema, #fef7ec); }
+/* la ficha de la plaza: en azul, con las cuatro tipologías y los tres pasos uno abajo del otro */
+.ficha.plaza { --c: var(--azul, #003e55); }
+.ficha__tipos { display: flex; gap: 4px; flex: none; }
+.ficha__tipos img { width: clamp(30px, 2.6vw, 40px); height: auto; }
+.ficha .ficha__pasos { grid-template-columns: 1fr !important; gap: 14px !important; }
+.ficha .ficha__pasos dd { font-weight: 400 !important; }
+.ficha.plaza .ficha__foto { aspect-ratio: 2 / 1; }
+.ficha.plaza .ficha__foto img { object-fit: cover; }
+.ficha dl[hidden], .ficha .ficha__tipos[hidden], .ficha .ficha__tipo[hidden] { display: none !important; }
+.ficha.plaza .ficha__foto { margin: 14px 0 18px; }
+.ficha.plaza .ficha__pasos { margin-top: 10px; }
+.ficha .ficha__aporta[hidden] { display: none !important; }
