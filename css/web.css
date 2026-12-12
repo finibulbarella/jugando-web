@@ -1032,3 +1032,33 @@ h2, h3, h4, .sub, .pie__lema { text-wrap: balance; }
 .anillo__escena { height: min(600px, calc(100svh - var(--nav))); }
 .anillo__escena { height: min(560px, calc(100svh - var(--nav))); overflow-x: clip; overflow-y: visible; }
 .anillo__pista { place-items: start center; padding-top: clamp(100px, 15svh, 140px); }
+
+/* v58 (ronda 9) */
+/* Los juegos: la base entra en una pantalla; al tocar una tipología la tarjeta crece y muestra su info */
+@media (min-width: 761px) {
+  .juegos__primera { height: auto; min-height: calc(100svh - var(--nav)); }
+  .juegos__primera .tipos { flex: 1 0 auto; min-height: 0; }
+}
+/* sin palabras sueltas: párrafos cortos con líneas parejas */
+p, li, figcaption { text-wrap: balance !important; }
+.juegos .bajada { max-width: 44em; }
+/* pie: "Vení a jugar" más grande, pegado a la cabeza del bicho y siguiendo su curva */
+.pie__dice { font-size: clamp(1.5rem, 2.2vw, 2.1rem) !important; rotate: -24deg; margin: 0 0 calc(var(--bicho) * 1.1) calc(var(--bicho) * -.37) !important; }
+@media (max-width: 760px) { .pie__dice { rotate: -14deg; margin: 24px 120px -6px 0 !important; } }
+
+/* El juego (celeste): cada fila en dos bloques. A la izquierda la idea (texto de entrada);
+   a la derecha la info, en bloques chicos: título + texto juntos */
+@media (min-width: 761px) {
+  #juego .fila__cuerpo { row-gap: 0; padding-top: 10px; }
+  #juego .fila__cuerpo > .grande { grid-column: 1 / span 4 !important; grid-row: 1 / span 4; margin: 0 !important; }
+  #juego .fila__cuerpo > h5.suelto { grid-column: 6 / -1 !important; margin: 0 0 10px !important; }
+  #juego .fila__cuerpo > :is(.dos, .cuatro, .tres) { grid-column: 6 / -1 !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: var(--gap-col); row-gap: clamp(22px, 2.6vw, 34px); margin: 0 !important; }
+  #juego .fila__cuerpo > .tres.estudios { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; margin-top: clamp(26px, 3vw, 40px) !important; }
+  #juego .fila__cuerpo > :is(.dos, .cuatro, .tres) > div { grid-column: auto !important; margin: 0; }
+  #juego .fila__cuerpo > .tres.cifras { grid-column: 1 / -1 !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+#juego .fila__cuerpo :is(.dos, .cuatro) > div > h4 { font-size: clamp(1.9rem, 2.7vw, 2.7rem) !important; line-height: 1.05; margin: 0 0 8px !important; }
+#juego .fila__cuerpo :is(.dos, .cuatro, .tres) > div > h5 { margin: 0 0 4px !important; }
+#juego .fila__cuerpo :is(.dos, .cuatro, .tres) > div > :is(p, ul) { margin-top: 0 !important; }
+#juego .fila__cuerpo .cifra { margin-bottom: 6px !important; }
+@media (max-width: 760px) { .pie__tarjeta { grid-template-columns: minmax(0, 1fr) !important; } .pie__tarjeta > * { grid-column: 1 / -1 !important; } .pie__bicho { justify-self: end; width: 150px; } .pie__dice { justify-self: end; margin: 20px 110px -30px 0 !important; } }
