@@ -1124,3 +1124,7 @@ section#juego .fila__cuerpo > .dos > div > ul li { font-weight: 400 !important; 
 .fila__cuerpo > p.subtitulo + p.grande { margin-top: 0; }
 /* Juego de rol: el texto de Libre y Reglado llega hasta el ancho de la tarjeta */
 section#juego .fila__cuerpo > .dos > div > p { max-width: none !important; text-wrap: pretty !important; }
+/* v71 — Cálidos, fríos y neutros: más aire entre título, subtítulo, texto y columnas */
+.fila__cuerpo > p.subtitulo { margin: clamp(6px, .8vw, 12px) 0 0 !important; }
+.fila__cuerpo > p.subtitulo + p.grande { margin-top: clamp(8px, .9vw, 14px) !important; }
+.fila__cuerpo > p.subtitulo + p.grande + .tres { margin-top: clamp(28px, 3vw, 48px) !important; }
