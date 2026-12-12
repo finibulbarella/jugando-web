@@ -1128,3 +1128,5 @@ section#juego .fila__cuerpo > .dos > div > p { max-width: none !important; text-
 .fila__cuerpo > p.subtitulo { margin: clamp(6px, .8vw, 12px) 0 0 !important; }
 .fila__cuerpo > p.subtitulo + p.grande { margin-top: clamp(8px, .9vw, 14px) !important; }
 .fila__cuerpo > p.subtitulo + p.grande + .tres { margin-top: clamp(28px, 3vw, 48px) !important; }
+/* v72 — pie: el texto entra en 2 líneas */
+@media (min-width: 761px) { .pie__texto { grid-column: 1 / span 7 !important; } }
