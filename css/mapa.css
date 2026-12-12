@@ -179,3 +179,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha.plaza .ficha__foto { margin: 14px 0 18px; }
 .ficha.plaza .ficha__pasos { margin-top: 0; padding-top: 2px; }
 .ficha .ficha__aporta[hidden] { display: none !important; }
+.ficha__bajada { display: block; margin-top: 6px; font-weight: 400; font-size: clamp(.98rem, 1.1vw, 1.0625rem); line-height: 1.5; }

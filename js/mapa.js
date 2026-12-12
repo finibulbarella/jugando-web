@@ -944,6 +944,8 @@
     if (!m.plaza) { forma.src = 'assets/fig/forma-' + m.tipo + '.webp'; forma.alt = TIPOS[m.tipo]; }
     ficha.querySelector('h3').textContent = m.nombre;
     ficha.querySelector('.ficha__como').textContent = m.como;
+    /* en la plaza, dos niveles: la frase en negrita y la explicación en regular, más chica */
+    if (m.plaza) ficha.querySelector('.ficha__como').innerHTML = m.como.replace('. ', '.<span class="ficha__bajada"> ') + '</span>';
     ficha.querySelector('.ficha__aporta').textContent = m.aporta;
     if (!m.plaza) ficha.querySelectorAll('[data-d]').forEach(d => { d.textContent = m[d.dataset.d]; if (/ o en /.test(d.textContent)) d.innerHTML = d.textContent.replace(' o en ', ' o<br>en '); });
     const render = ficha.querySelector('.ficha__render');
