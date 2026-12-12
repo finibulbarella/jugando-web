@@ -1130,3 +1130,6 @@ section#juego .fila__cuerpo > .dos > div > p { max-width: none !important; text-
 .fila__cuerpo > p.subtitulo + p.grande + .tres { margin-top: clamp(28px, 3vw, 48px) !important; }
 /* v72 — pie: el texto entra en 2 líneas */
 @media (min-width: 761px) { .pie__texto { grid-column: 1 / span 7 !important; } }
+/* v73 — mito abierto un poco más ancho: el texto entra en 3 líneas parejas */
+.anillo__t.abierta { width: clamp(300px, 36vw, 540px) !important; margin-left: calc(clamp(300px, 36vw, 540px) / -2) !important; }
+.anillo__t.abierta .anillo__saber { max-width: none !important; }
