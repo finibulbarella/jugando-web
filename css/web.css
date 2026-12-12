@@ -1118,3 +1118,9 @@ section#juego .fila__cuerpo > .dos > div > ul li { font-weight: 400 !important; 
 /* listas de 5 juegos: siempre 3 + 2, nunca uno solo abajo */
 @media (min-width: 761px) { .tipo__juegos:has(li:nth-child(5)) { display: grid !important; grid-template-columns: repeat(3, auto); justify-content: center; } }
 @media (min-width: 761px) { .tipo.abierto { flex-grow: 2.1; } }
+
+/* v69 — Colores: subtítulo en negrita arriba del texto */
+.fila__cuerpo > p.subtitulo { font: 800 clamp(1.2rem, 1.5vw, 1.45rem)/1.25 var(--texto); margin: calc(-1 * clamp(4px, .8vw, 12px)) 0 0; grid-column: 1 / -1; }
+.fila__cuerpo > p.subtitulo + p.grande { margin-top: 0; }
+/* Juego de rol: el texto de Libre y Reglado llega hasta el ancho de la tarjeta */
+section#juego .fila__cuerpo > .dos > div > p { max-width: none !important; text-wrap: pretty !important; }
