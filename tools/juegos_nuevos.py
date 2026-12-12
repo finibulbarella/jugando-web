@@ -304,7 +304,8 @@ def convertir(gid, raiz, repo):
             continue
         vs, ts, off = [], [], 0
         for T in l:
-            v, t = simplificar(*soldar(T))
+            # las rayas pintadas son cintas planas: si se simplifican, se borran a pedazos
+            v, t = soldar(T) if pt == 'lineas' else simplificar(*soldar(T))
             vs.append(v); ts.append(t + off); off += len(v)
         P.append(((c, tag, gg, None, pt), np.concatenate(vs), np.concatenate(ts), None))
     W = MP(np.concatenate([v for _, v, _, _ in P]))

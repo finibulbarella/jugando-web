@@ -96,17 +96,34 @@
     });
     return g;
   }
+  const PUERTA = '#5c7d8a';
   function armarBloque(d) {
     const grupo = new T.Group(), span = [0, 1, 2].map(k => d.max[k] - d.min[k]);
     for (const m of d.meshes) {
+      /* sin rejas, barandas ni persianas: ensucian la fachada */
+      if (m.c === '#55595e') continue;
       const q = new Uint16Array(bytes(m.p)), pos = new Float32Array(q.length);
       for (let i = 0; i < q.length; i++) pos[i] = d.min[i % 3] + q[i] / 65535 * span[i % 3];
       const geo = new T.BufferGeometry();
       geo.setAttribute('position', new T.BufferAttribute(pos, 3));
-      geo.setIndex(new T.BufferAttribute(m.b === 32 ? new Uint32Array(bytes(m.i)) : new Uint16Array(bytes(m.i)), 1));
+      let idx = m.b === 32 ? new Uint32Array(bytes(m.i)) : new Uint16Array(bytes(m.i));
+      /* sin balcones ni cornisas que salen de la pared: quedan volando delante de los juegos */
+      if (d.edificio) {
+        const k = [];
+        for (let t = 0; t < idx.length; t += 3) {
+          let afuera = 0, abajo = Infinity;
+          for (let e = 0; e < 3; e++) {
+            const v = idx[t + e] * 3;
+            afuera = Math.max(afuera, Math.abs(pos[v]), Math.abs(pos[v + 2])); abajo = Math.min(abajo, pos[v + 1]);
+          }
+          if (!(abajo > 0.5 && afuera > FACHADA + 0.012 && afuera < FACHADA + 0.9)) k.push(idx[t], idx[t + 1], idx[t + 2]);
+        }
+        idx = Uint32Array.from(k);
+      }
+      geo.setIndex(new T.BufferAttribute(idx, 1));
       geo.computeVertexNormals();
       const [roughness, metalness] = ACABADO[m.m] || [0.92, 0];
-      const malla = new T.Mesh(geo, new T.MeshStandardMaterial({ color: m.c, roughness, metalness, flatShading: true, side: T.DoubleSide }));
+      const malla = new T.Mesh(geo, new T.MeshStandardMaterial({ color: m.c === '#7a5c46' ? PUERTA : m.c, roughness, metalness, flatShading: true, side: T.DoubleSide }));
       malla.castShadow = m.m !== 'piso'; malla.receiveShadow = true;
       grupo.add(malla);
     }
@@ -139,7 +156,7 @@
     escena.updateMatrixWorld(true);
     const v = new T.Vector3();
     escena.traverse(o => {
-      if (!o.isMesh || !o.material.color || o.material.color.getHexString() !== '7a5c46' || !o.geometry.index) return;
+      if (!o.isMesh || !o.material.color || o.material.color.getHexString() !== PUERTA.slice(1) || !o.geometry.index) return;
       const P = o.geometry.attributes.position, I = o.geometry.index, k = [];
       for (let t = 0; t < I.count; t += 3) {
         const q = new T.Vector3();
@@ -153,6 +170,7 @@
   /* detrás de cada juego, su placa y su tipología: pared lisa. Se sacan ventanas, puertas, rejas y zócalo
      de ese tramo de la planta baja y se pone un paño del color de la fachada */
   const PAREDES = ['b5654a', 'e3d3bb', 'efe6d8', 'dccfbd', 'e9dfcd', 'e7d9c4', 'b9654a'];
+  const tapas = [];
   function tapar(edificios, alto, lado, [x0, x1, y1, tramos]) {
     const a = lado * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), v = new T.Vector3();
     edificios.traverse(o => {
@@ -178,6 +196,7 @@
       p.receiveShadow = true;
       g.rotation.y = a; g.add(p);
       alto.add(g);
+      tapas.push(p);
     }
   }
   async function ciudad() {
@@ -191,7 +210,7 @@
       /* todo lo que tiene altura va junto */
       const alto = new T.Group();
       alto.position.copy(centroDe(clave));
-      const edificios = armarBloque(d.b[M.obj]);
+      const edificios = armarBloque({ ...d.b[M.obj], edificio: true });
       medirAlturas(clave, edificios);
       alto.add(edificios);
       /* el borde de la categoría: una franja de color sobre el cordón */
@@ -299,7 +318,15 @@
     return m.cargando = m.j.armar().then(() => {
       m.j.listo = true;
       for (const [k, g] of Object.entries(m.j.partes || {})) if (m.off && m.off[k]) g.position.add(m.off[k]);
+      /* las rayas pintadas siempre por encima de la vereda y de la pared */
+      if (m.j.partes && m.j.partes.lineas) m.j.partes.lineas.traverse(o => {
+        if (!o.isMesh) return;
+        o.material = o.material.clone();
+        Object.assign(o.material, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+        o.renderOrder = 2;
+      });
       if (m.id === 'segui') m.j.raiz.add(copasSegui(m.j));
+      pegarALaPared(m);
       m.nube = puntosDe(m.j, false);
       m.j.raiz.updateMatrixWorld(true);
       renderer.shadowMap.needsUpdate = true;
@@ -335,9 +362,9 @@
       m.off = {
         placa: new T.Vector3(m.placa ?? 0, 0, atras),
         tipo: new T.Vector3(m.tipoX ?? 0, m.tipoY ?? 0, atras),
-        lineas: new T.Vector3(0, 0.006, 0.002)
+        lineas: new T.Vector3(0, 0.012, 0.004)
       };
-      m.b = m.tipo; m.f = f;
+      m.b = m.tipo; m.f = f; m.giroJ = giroJ; m.ladoR = lado;
       /* la caja de todo: juego, rayas, placa y tipología ya corridas */
       const esquinas = [];
       for (const [k, c] of Object.entries(P)) {
@@ -351,6 +378,7 @@
       const xs = esquinas.map(e => e.clone().sub(centroDe(m.tipo)).dot(costado));
       const x0 = Math.min(...xs), x1 = Math.max(...xs);
       m.ancho = x1 - x0; m.alto = caja.max.y;
+      m.altoJuego = j.raiz.localToWorld(new T.Vector3(0, P.juego[4] - j.centro.y, 0)).y;
       m.s = lado * Q + (x0 + x1) / 2;
       if (m.donde === 'ochava') { m.s = lado * Q + B + ARCO / 2; m.f = VEREDA + 3.5; m.ancho = medio.x * 2; }
       if (m.donde === 'ochava') quitarPuertas(pos, 6);
@@ -359,6 +387,82 @@
       m.caja = caja.expandByScalar(0.12);
       m.nube = esquinas;
     }
+  }
+  /* la pared de verdad no siempre está en FACHADA: se mide con un rayo, y el juego (si va en la pared),
+     la placa y la tipología se apoyan sobre ella, sin quedar metidos ni flotando */
+  const rayoPared = new T.Raycaster();
+  function hastaLaPared(m, punto, n) {
+    rayoPared.set(punto.clone().addScaledVector(n, 3), n.clone().negate());
+    rayoPared.far = 8;
+    const h = rayoPared.intersectObjects([manzanas[m.tipo].edificios, ...tapas], true)[0];
+    return h ? h.distance - 3 : null;
+  }
+  /* ya cargado el modelo: se mide dónde quedó de verdad cada cosa y se apoya contra la pared */
+  function pegarALaPared(m) {
+    const j = m.j, raiz = j.raiz, n = new T.Vector3(Math.sin(m.giroJ), 0, Math.cos(m.giroJ));
+    raiz.updateMatrixWorld(true);
+    const inv = raiz.matrixWorld.clone().invert();
+    const enRaiz = objs => {
+      const caja = new T.Box3();
+      for (const o of objs) o.traverse(q => {
+        if (!q.isMesh) return;
+        q.geometry.computeBoundingBox();
+        caja.union(q.geometry.boundingBox.clone().applyMatrix4(q.matrixWorld).applyMatrix4(inv));
+      });
+      return caja;
+    };
+    const menorHueco = caja => {
+      let menor = Infinity;
+      for (let i = 0; i <= 8; i++) for (const fy of [0.2, 0.5, 0.8]) {
+        const p = new T.Vector3(mezcla(caja.min.x, caja.max.x, i / 8), mezcla(caja.min.y, caja.max.y, fy), caja.min.z);
+        const g = hastaLaPared(m, raiz.localToWorld(p), n);
+        if (g !== null) menor = Math.min(menor, g);
+      }
+      return menor;
+    };
+    const partes = Object.values(j.partes || {});
+    if (m.donde === 'pared') {
+      const juego = raiz.children.filter(o => !partes.includes(o));
+      const menor = menorHueco(enRaiz(juego));
+      if (isFinite(menor)) {
+        const mover = 0.03 - menor;
+        raiz.position.addScaledVector(n, mover);
+        raiz.updateMatrixWorld(true);
+        m.f += mover;
+      }
+    }
+    /* la tipología, a un costado pero cerca: bien cerca del juego o de su placa */
+    if (j.partes && j.partes.tipo && m.donde !== 'ochava') {
+      const juego = enRaiz(raiz.children.filter(o => !partes.includes(o)));
+      const otros = [juego]; if (j.partes.placa) otros.push(enRaiz([j.partes.placa]));
+      const izq = Math.min(...otros.map(c => c.min.x)), der = Math.max(...otros.map(c => c.max.x));
+      const t = enRaiz([j.partes.tipo]), AIRE = 0.3;
+      if (t.min.x > der + AIRE) j.partes.tipo.position.x -= t.min.x - der - AIRE;
+      else if (t.max.x < izq - AIRE) j.partes.tipo.position.x += izq - AIRE - t.max.x;
+      j.partes.tipo.updateMatrixWorld(true);
+    }
+    for (const k of ['placa', 'tipo']) {
+      const g = j.partes && j.partes[k]; if (!g) continue;
+      const menor = menorHueco(enRaiz([g]));
+      if (isFinite(menor)) { g.position.z -= menor - 0.015; g.updateMatrixWorld(true); }
+    }
+    /* con todo en su lugar, el encuadre se mide sobre lo que hay de verdad */
+    raiz.updateMatrixWorld(true);
+    /* el encuadre mira el juego, su placa y su tipología: las rayas del piso siguen más allá */
+    const sinRayas = raiz.children.filter(o => !(j.partes && o === j.partes.lineas));
+    const todo = new T.Box3(); for (const o of sinRayas) todo.expandByObject(o);
+    const local = enRaiz(sinRayas);
+    m.alto = todo.max.y;
+    m.altoJuego = enRaiz(raiz.children.filter(o => !partes.includes(o))).max.y + raiz.position.y;
+    const antes = m.s;
+    if (m.donde !== 'ochava') {
+      m.ancho = local.max.x - local.min.x;
+      const medio = raiz.localToWorld(local.getCenter(new T.Vector3()));
+      m.s = m.ladoR * Q + medio.clone().sub(centroDe(m.tipo)).dot(aMundo(m.ladoR, 1, 0, 0));
+      m.centro = medio.setY(raiz.position.y);
+    }
+    m.caja = todo.expandByScalar(0.12);
+    if (viaje && viaje.hacia === m) viaje.ds += envolver(m.s - antes, P);
   }
   /* algunos puntos de cada juego: sirven para que su nombre no lo tape */
   function puntosDe(j, pintado) {
@@ -408,11 +512,11 @@
     const estrecho = vertical() && m.angosto;
     const desvio = estrecho ? m.angosto[0] : m.giro + (vertical() && m.ancho > 3 ? 0.35 : 0);
     const ancho = m.ancho * Math.cos(desvio) + 0.8 * Math.sin(desvio);
-    const aire = conFicha ? 1.2 : vertical() ? 1.1 : W < 1000 ? 1.5 : 1.3;
+    const aire = conFicha ? 1.12 : vertical() ? 1.05 : W < 1000 ? 1.3 : 1.12;
     /* con la ficha abajo, el juego tiene que entrar en el tercio de arriba */
     const altoLibre = conFicha && fichaAbajo() ? 0.27 : 1;
     const pared = !['vereda', 'borde', 'raya', 'medio'].includes(m.donde);
-    const margen = altoLibre < 1 ? 0.5 : pared ? 0.8 : 1.3;
+    const margen = altoLibre < 1 ? 0.4 : pared ? 0.45 : 0.9;
     const dist = Math.max(ancho * aire / (2 * th), (m.alto + margen) / (2 * tv * altoLibre), m.ancho < 1.2 ? 2.4 : pared ? 3 : 4);
     return { dist, desvio, altura: m.alto * 0.62, picado: estrecho ? m.angosto[1] : m.alto3d, fondo: m.f - VEREDA };
   }
@@ -484,7 +588,7 @@
     /* con la ficha abierta, el juego se corre para que no lo tape */
     const dx = fichaAbajo() ? 0 : PANEL / 2 * vista.panel;
     const lugar = mezcla(toma.todo.corrido, toma.mz.corrido, a) * (1 - e);
-    const dy = (fichaAbajo() ? H * 0.335 * vista.panel : 0) + lugar;
+    const dy = (fichaAbajo() ? H * 0.335 * vista.panel : 0) + lugar + barra * 0.45 * e * (1 - vista.panel);
     if (dx || dy) camara.setViewOffset(W, H, dx, dy, W, H); else camara.clearViewOffset();
     camara.updateProjectionMatrix();
     camara.updateMatrixWorld();
@@ -585,15 +689,15 @@
       /* al hacer zoom, lo que queda fuera de la pantalla no arrastra su nombre */
       if (!pie.delante || pie.x < -20 || pie.x > W + 20 || pie.y < -20 || pie.y > H + 20) { m.cartel.hidden = true; continue; }
       m.cartel.setAttribute('aria-label', nivel === 'juego' ? m.nombre + ': ver la ficha' : 'Ir a ' + m.nombre);
+      m.cartel.classList.toggle('cerca', nivel === 'juego');
       items.push({ m, pie, w: m.cartel.offsetWidth, h: m.cartel.offsetHeight });
     }
     if (nivel === 'juego') {
       for (const o of items) {
-        const sobre = aPantalla(o.m.centro.clone().setY(o.m.alto + 0.75));
+        /* el cartel va justo arriba del juego (no de la tipología), siempre a mano para tocarlo */
+        const sobre = aPantalla(o.m.centro.clone().setY((o.m.altoJuego || o.m.alto) + 0.12));
         o.x = entre(sobre.x - o.w / 2, 8, W - o.w - 8);
-        let techo = sobre.y + o.h / 2 + 4;
-        for (const q of o.m.nube) { const p = aPantalla(q); if (p.x > o.x - 12 && p.x < o.x + o.w + 12) techo = Math.min(techo, p.y - 14); }
-        o.y = entre(techo - o.h - 4, 8, H - o.h - barra);
+        o.y = entre(sobre.y - o.h - 6, 90, H - o.h - barra);
       }
     } else acomodarCarteles(items, H < 600 || W < 700 ? 20 : 40);
     acomodarCarteles(puntos, 12);
@@ -605,7 +709,7 @@
       /* en los círculos el hilo sale del centro */
       const redondo = puntos.includes(o);
       const x1 = redondo ? x + w / 2 : entre(pie.x, x + 16, x + w - 16), y1 = redondo ? y + h / 2 : pie.y > y + h ? y + h : pie.y < y ? y : y + h / 2;
-      m.hilo.style.display = Math.hypot(pie.x - x1, pie.y - y1) > 8 ? '' : 'none';
+      m.hilo.style.display = nivel !== 'juego' && Math.hypot(pie.x - x1, pie.y - y1) > 8 ? '' : 'none';
       l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', pie.x); l.setAttribute('y2', pie.y);
       c.setAttribute('cx', pie.x); c.setAttribute('cy', pie.y);
     }
@@ -949,6 +1053,10 @@
         /* tocar un juego te lleva a él, desde cualquier distancia; tocar una manzana te acerca a ella */
         const m = juegoEn(e.clientX, e.clientY) || juegoCerca(e.clientX, e.clientY), b = manzanaEn(e.clientX, e.clientY);
         if (m) ir(m); else if (b) irManzana(b);
+      } else {
+        /* de cerca, tocar el juego (donde no hay una pieza que se mueva) abre su ficha */
+        const m = juegoEn(e.clientX, e.clientY);
+        if (m) (activo() === m ? abrir(m) : ir(m));
       }
     }
     if (!dedos.size || (g && g.modo === 'pellizco' && dedos.size < 2)) g = null;

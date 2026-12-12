@@ -128,7 +128,9 @@ const Visor = (() => {
       const r = await fetch('assets/juegos/' + this.meta.id + '.json');
       if (!r.ok) throw new Error('modelo');
       const d = await r.json();
-      const centro = new T.Vector3().addVectors(new T.Vector3(...d.min), new T.Vector3(...d.max)).multiplyScalar(0.5);
+      /* en el mapa, el centro con el que se ubicó el juego (así las rayas enteras, que agrandan el archivo, no lo mueven) */
+      const centro = this.meta.c0 ? new T.Vector3(...this.meta.c0)
+        : new T.Vector3().addVectors(new T.Vector3(...d.min), new T.Vector3(...d.max)).multiplyScalar(0.5);
       const medio = new T.Vector3().subVectors(new T.Vector3(...d.max), new T.Vector3(...d.min)).multiplyScalar(0.5);
       this.medio = medio;
       this.centro = centro;
