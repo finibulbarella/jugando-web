@@ -329,7 +329,8 @@
       /* rayas que Fini pidió sacar */
       if (m.sinLineas && m.j.partes && m.j.partes.lineas) m.j.partes.lineas.visible = false;
       if (m.id === 'segui') m.j.raiz.add(copasSegui(m.j));
-      pegarALaPared(m);
+      /* dos pasadas: la primera corre el juego contra la pared y la segunda apoya placa y tipología donde quedó */
+      pegarALaPared(m); pegarALaPared(m);
       m.nube = puntosDe(m.j, false);
       m.j.raiz.updateMatrixWorld(true);
       renderer.shadowMap.needsUpdate = true;
@@ -446,7 +447,17 @@
     }
     for (const k of ['placa', 'tipo']) {
       const g = j.partes && j.partes[k]; if (!g) continue;
-      const menor = menorHueco(enRaiz([g]));
+      let menor;
+      if (k === 'tipo') {
+        /* la tipología es un cartel de bandera: su soporte (el lado de atrás, en el medio) va apoyado en la pared */
+        const c = enRaiz([g]), gaps = [];
+        for (const fy of [0.35, 0.6, 0.85]) {
+          const h = hastaLaPared(m, raiz.localToWorld(new T.Vector3((c.min.x + c.max.x) / 2, mezcla(c.min.y, c.max.y, fy), c.min.z)), n);
+          if (h !== null) gaps.push(h);
+        }
+        gaps.sort((a, b) => a - b);
+        menor = gaps.length ? gaps[Math.floor(gaps.length / 2)] : Infinity;
+      } else menor = menorHueco(enRaiz([g]));
       if (isFinite(menor)) { g.position.z -= menor - 0.015; g.updateMatrixWorld(true); }
     }
     /* con todo en su lugar, el encuadre se mide sobre lo que hay de verdad */
@@ -1114,7 +1125,7 @@
   /* desde la lista de juegos de la página */
   let listo = false, pedido = null;
   window.barrio = {
-    _escena: escena, _camara: camara,
+    _escena: escena, _camara: camara, _mz: manzanas, _tapas: tapas, _J: JUEGOS, _pegar: m => pegarALaPared(m),
     _rayo(o, d) { const r = new T.Raycaster(new T.Vector3(...o), new T.Vector3(...d).normalize()); const h = r.intersectObject(escena, true).filter(x => x.object.isMesh)[0]; return h ? [h.point.x, h.point.y, h.point.z, h.distance] : null; },
     _j(id) { return JUEGOS.find(m => m.id === id)?.j; },
     ir(id) { const m = JUEGOS.find(j => j.id === id); if (!m) { const f = TODOS.find(j => j.id === id); if (f) abrir(f); return; } if (listo) ir(m); else pedido = m; }
