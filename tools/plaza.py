@@ -19,6 +19,10 @@ K = 0.0005
 FUERA = ('Contexto',)
 SIN = ('calco, imagen', 'Curvas guía')
 CHICO = 70  # mm: diagonal mínima de una pieza para que se vea
+# el piso (manchas, incrustaciones, números y letras) y los números para contar van enteros, sin simplificar:
+# simplificados se ven borrosos. Y un pelo más arriba que lo que tienen abajo, para que no titilen (mm)
+ENTERO = ('Piso de caucho', 'Números para contar - PEAD')
+SUBIR = {'Ojos, números y letras': 4, 'Incrustación': 2, 'Manchas': 1}
 
 
 def mallas(g):
@@ -89,9 +93,11 @@ def main(src, dst, total=170000, pngs=None):
         if (b.Max - b.Min).Length < CHICO: chicas += 1; continue
         ms = mallas(o.Geometry)
         if not ms: sin_malla[L.FullPath] += 1; continue
-        gr = grupos[color(L)]
+        entero = any(k in L.FullPath for k in ENTERO)
+        dz = next((v for k, v in SUBIR.items() if k in L.FullPath), 0)
+        gr = grupos[(color(L), entero)]
         for m in ms:
-            v = np.array([[p.X, p.Y, p.Z] for p in m.Vertices], dtype=np.float64)
+            v = np.array([[p.X, p.Y, p.Z + dz] for p in m.Vertices], dtype=np.float64)
             t = []
             for i in range(len(m.Faces)):
                 q = m.Faces[i]
@@ -112,9 +118,10 @@ def main(src, dst, total=170000, pngs=None):
     n0 = sum(len(t) for _, t in datos.values())
     print('triángulos:', n0, 'colores:', len(datos))
     meshes, todos = [], []
-    for c, (v, t) in sorted(datos.items(), key=lambda kv: -len(kv[1][1])):
+    n0 = sum(len(t) for (c, e), (v, t) in datos.items() if not e)
+    for (c, entero), (v, t) in sorted(datos.items(), key=lambda kv: -len(kv[1][1])):
         meta = max(300, int(total * len(t) / n0))
-        if len(t) > meta:
+        if not entero and len(t) > meta:
             v2, t2 = fs.simplify(v.astype(np.float32), t.astype(np.int64), target_reduction=1 - meta / len(t))
             if len(t2) > 0: v, t = v2.astype(np.float64), t2
         p = np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1) * K

@@ -319,7 +319,7 @@
     const piso = new T.Mesh(new T.PlaneGeometry(FACHADA - PLAZA.x1, FACHADA - PLAZA.z1), new T.MeshStandardMaterial({ color: '#cfcfcb', roughness: 0.95 }));
     piso.rotation.x = -Math.PI / 2; piso.position.set((PLAZA.x1 + FACHADA) / 2, ACERA - 0.004, (PLAZA.z1 + FACHADA) / 2); piso.receiveShadow = true;
     M.alto.add(piso);
-    const r = await fetch('assets/plaza.json?v=3');
+    const r = await fetch('assets/plaza.json?v=4');
     if (!r.ok) return;
     const datos = await r.json(), modelo = armarBloque(datos);
     /* los dibujos de crayón (calcos): planos con su imagen, en el piso, los muros, los carteles y los juegos */
