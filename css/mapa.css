@@ -171,12 +171,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha.plaza { --c: var(--azul, #003e55); }
 .ficha__tipos { display: flex; gap: 4px; flex: none; }
 .ficha__tipos img { width: clamp(30px, 2.6vw, 40px); height: auto; }
-.ficha .ficha__pasos { grid-template-columns: 1fr !important; gap: 14px !important; }
+.ficha .ficha__pasos { grid-template-columns: 1fr !important; gap: 10px !important; }
 .ficha .ficha__pasos dd { font-weight: 400 !important; }
-.ficha.plaza .ficha__foto { aspect-ratio: 2 / 1; }
+.ficha.plaza .ficha__foto { aspect-ratio: 2.3 / 1; }
 .ficha.plaza .ficha__foto img { object-fit: cover; }
 .ficha dl[hidden], .ficha .ficha__tipos[hidden], .ficha .ficha__tipo[hidden] { display: none !important; }
-.ficha.plaza .ficha__foto { margin: 14px 0 18px; }
+.ficha.plaza .ficha__foto { margin: 10px 0 12px; }
 .ficha.plaza .ficha__pasos { margin-top: 0; padding-top: 2px; }
 .ficha .ficha__aporta[hidden] { display: none !important; }
 .ficha__bajada { display: block; margin-top: 6px; font-weight: 400; font-size: clamp(.98rem, 1.1vw, 1.0625rem); line-height: 1.5; }
+/* v80: la ficha de la plaza con jerarquías: cada paso con su número grande en un color de la paleta, título en negrita y texto en regular */
+.ficha.plaza .ficha__como { font-size: clamp(1.1rem, 1.35vw, 1.3rem); }
+.ficha.plaza .ficha__pasos > div { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; }
+.ficha.plaza .ficha__pasos dt { display: contents; font: 800 clamp(1.05rem, 1.2vw, 1.15rem)/1.25 var(--texto) !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--azul, #003e55) !important; }
+.ficha.plaza .ficha__pasos dd { grid-column: 2; margin: 2px 0 0; font-size: clamp(.95rem, 1.05vw, 1.02rem) !important; line-height: 1.45; }
+.ficha__num { grid-row: span 2; font: 400 clamp(1.9rem, 2.4vw, 2.4rem)/.9 var(--titulo); min-width: 1.3em; }
+.ficha__pasos > div:nth-child(1) .ficha__num { color: var(--naranja, #ff3d00); }
+.ficha__pasos > div:nth-child(2) .ficha__num { color: var(--violeta, #6e44ff); }
+.ficha__pasos > div:nth-child(3) .ficha__num { color: var(--rosa, #ff004f); }

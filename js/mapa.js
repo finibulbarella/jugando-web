@@ -319,9 +319,25 @@
     const piso = new T.Mesh(new T.PlaneGeometry(FACHADA - PLAZA.x1, FACHADA - PLAZA.z1), new T.MeshStandardMaterial({ color: '#cfcfcb', roughness: 0.95 }));
     piso.rotation.x = -Math.PI / 2; piso.position.set((PLAZA.x1 + FACHADA) / 2, ACERA - 0.004, (PLAZA.z1 + FACHADA) / 2); piso.receiveShadow = true;
     M.alto.add(piso);
-    const r = await fetch('assets/plaza.json?v=2');
+    const r = await fetch('assets/plaza.json?v=3');
     if (!r.ok) return;
-    const modelo = armarBloque(await r.json());
+    const datos = await r.json(), modelo = armarBloque(datos);
+    /* los dibujos de crayón (calcos): planos con su imagen, en el piso, los muros, los carteles y los juegos */
+    const cargador = new T.TextureLoader(), texturas = {};
+    for (const k of datos.calcos || []) {
+      if (!texturas[k.t]) {
+        texturas[k.t] = cargador.load('assets/plaza/' + k.t + '.webp', () => { renderer.shadowMap.needsUpdate = true; pedirCuadro(); });
+        texturas[k.t].colorSpace = T.SRGBColorSpace; texturas[k.t].anisotropy = 4;
+      }
+      const mat = new T.MeshStandardMaterial({ map: texturas[k.t], transparent: true, alphaTest: 0.04, roughness: 0.9, side: T.DoubleSide,
+        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, depthWrite: false });
+      const plano = new T.Mesh(new T.PlaneGeometry(k.w, k.h), mat);
+      const der = new T.Vector3(...k.r), arr = new T.Vector3(...k.u), n = new T.Vector3().crossVectors(der, arr);
+      plano.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(der, arr, n));
+      plano.position.set(...k.c);
+      plano.receiveShadow = true; plano.renderOrder = 1;
+      modelo.add(plano);
+    }
     /* en el Rhino la esquina abierta está en (24, 20) m: a escala 1:2 queda en (12, -10) y va a la esquina de la manzana */
     modelo.rotation.y = -Math.PI / 2;
     modelo.position.set(FACHADA - 10, ACERA, FACHADA - 12);

@@ -4,8 +4,11 @@ Uso: python3 -I tools/plaza.py "<FINI PLAZA.3dm>" assets/plaza.json [triángulos
 El Rhino está en mm, Z arriba: el terreno va de (0,0) a (24000,20000), con los muros en X=0 e Y=0
 y la esquina abierta (reja y acceso) en (24000,20000). En la web: metros a escala 1:2 (como los juegos),
 Y arriba: x = X, y = Z, z = -Y. mapa.js lo gira y lo pone en una esquina de la manzana de Sensorial.
-Se saca el contexto (calles, veredas, edificios, árboles), los calcos con imagen y las piezas chicas
-(bulones, tuercas): a la escala del mapa no se ven. Mismo formato que assets/ciudad.json (armarBloque).
+Se saca el contexto (calles, veredas, edificios, árboles) y las piezas chicas (bulones, tuercas): a la escala
+del mapa no se ven. Mismo formato que assets/ciudad.json (armarBloque), más 'calcos': los dibujos de crayón
+(capa "calco, imagen"; cada objeto dice su PNG en la user string 'decal'), como planos con textura.
+Las texturas salen de calcos-plaza-v22.zip: python3 -I tools/plaza.py <3dm> <json> [tri] [carpeta de PNG]
+y se guardan en assets/plaza/<nombre>.webp.
 """
 import base64, collections, json, sys
 import numpy as np
@@ -27,7 +30,41 @@ def mallas(g):
     return []
 
 
-def main(src, dst, total=170000):
+def calcos(f, pngs, dst):
+    """los dibujos: centro, eje derecho y eje arriba (ya en metros de la web) y tamaño"""
+    import math, os
+    from PIL import Image
+    out, hechos = [], set()
+    carpeta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(dst))), 'assets', 'plaza') if pngs else None
+    if carpeta: os.makedirs(carpeta, exist_ok=True)
+    web = lambda v: [v[0], v[2], -v[1]]
+    for o in f.Objects:
+        a = o.Attributes
+        us = dict(a.GetUserStrings()) if a.UserStringCount else {}
+        if 'decal' not in us: continue
+        b = o.Geometry.GetBoundingBox(True)
+        c = [(b.Min.X + b.Max.X) / 2, (b.Min.Y + b.Max.Y) / 2, (b.Min.Z + b.Max.Z) / 2]
+        if us.get('plane') == 'xy':
+            rot = math.radians(float(us.get('rot', 0)))
+            der, arr, n = [math.cos(rot), math.sin(rot), 0], [-math.sin(rot), math.cos(rot), 0], [0, 0, 1]
+            w, h = float(us['w']), float(us['h'])
+            c = [float(us['cx']), float(us['cy']), max(float(us.get('z', c[2])), b.Max.Z) + 3]
+        else:
+            n = [float(x) for x in us['nrm'].split(',')]
+            der = [-n[1], n[0], 0]; L = math.hypot(*der) or 1; der = [x / L for x in der]
+            arr = [0, 0, 1]
+            w = abs((b.Max.X - b.Min.X) * der[0]) + abs((b.Max.Y - b.Min.Y) * der[1]); h = b.Max.Z - b.Min.Z
+            c = [c[i] + n[i] * 3 for i in range(3)]
+        nombre = us['decal'].rsplit('.', 1)[0]
+        out.append({'t': nombre, 'c': [round(x * K, 4) for x in web(c)], 'r': [round(x, 4) for x in web(der)],
+                    'u': [round(x, 4) for x in web(arr)], 'w': round(w * K, 4), 'h': round(h * K, 4)})
+        if carpeta and nombre not in hechos:
+            im = Image.open(os.path.join(pngs, us['decal'])).convert('RGBA'); im.thumbnail((640, 640))
+            im.save(os.path.join(carpeta, nombre + '.webp'), 'WEBP', quality=82); hechos.add(nombre)
+    return out
+
+
+def main(src, dst, total=170000, pngs=None):
     f = r.File3dm.Read(src)
     capas = list(f.Layers); mats = list(f.Materials)
     def visible(i):
@@ -91,9 +128,11 @@ def main(src, dst, total=170000):
         idx = t.astype('<u2' if b == 16 else '<u4')
         salida['meshes'].append({'c': c, 'b': b, 'p': base64.b64encode(q.tobytes()).decode(), 'i': base64.b64encode(idx.tobytes()).decode()})
         nt += len(t)
+    salida['calcos'] = calcos(f, pngs, dst)
+    print('calcos:', len(salida['calcos']))
     json.dump(salida, open(dst, 'w'), separators=(',', ':'))
     print('final:', nt, 'triángulos,', len(meshes), 'mallas')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 170000)
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 170000, sys.argv[4] if len(sys.argv) > 4 else None)
