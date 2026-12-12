@@ -125,7 +125,7 @@ const Visor = (() => {
     }
 
     async armar() {
-      const r = await fetch('assets/juegos/' + this.meta.id + '.json');
+      const r = await fetch('assets/juegos/' + this.meta.id + '.json?v=84');
       if (!r.ok) throw new Error('modelo');
       const d = await r.json();
       /* en el mapa, el centro con el que se ubicó el juego (así las rayas enteras, que agrandan el archivo, no lo mueven) */

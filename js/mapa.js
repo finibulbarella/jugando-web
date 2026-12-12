@@ -258,7 +258,9 @@
      lejos de sus dos juegos (¿Me escuchás? en la otra esquina, Toca toca atrás). Las cuentas se hacen en el "marco de la plaza"
      (q = p girado un cuarto de vuelta, así esa esquina queda en +x +z): se sacan las casas de ese pedazo (qx > x1 y qz > z1) y se pone el modelo de Rhino (tools/plaza.py), a escala 1:2
      como los juegos. Su terreno mide 12 x 10 m: los muros quedan contra las casas y la reja da a las dos calles. */
-  const PLAZA = { id: 'plaza', b: 'sensorial', x1: FACHADA - 10, z1: FACHADA - 12, nombre: 'La plaza', tipo: 'plaza', plaza: true,
+  /* x1 llega un poco más atrás que el terreno (10 m): así el corte cae justo detrás de una casa angosta y no deja una pared finita;
+     el metro que sobra queda como vereda, delante de la reja */
+  const PLAZA = { id: 'plaza', b: 'sensorial', x1: FACHADA - 11.2, z1: FACHADA - 12, nombre: 'La plaza', tipo: 'plaza', plaza: true,
     /* se la mira desde la esquina (entre los lados 3 y 0 del recorrido), en diagonal */
     s: 3 * Q + B + ARCO / 2, ancho: 14, alto: 3,
     como: 'En la calle, cada tipología aparece por separado. En la manzana de Ayacucho y Perón las cuatro se unen y forman la plaza: el nodo del sistema.',
@@ -346,7 +348,7 @@
     }
     /* en el Rhino la esquina abierta está en (24, 20) m: a escala 1:2 queda en (12, -10) y va a la esquina de la manzana */
     modelo.rotation.y = -Math.PI / 2;
-    modelo.position.set(FACHADA - 10, ACERA, FACHADA - 12);
+    modelo.position.set(PLAZA.x1, ACERA, FACHADA - 12);
     marco.add(modelo);
     PLAZA.modelo = modelo;
     escena.updateMatrixWorld(true);
@@ -1295,7 +1297,7 @@
   /* desde la lista de juegos de la página */
   let listo = false, pedido = null;
   window.barrio = {
-    _escena: escena, _camara: camara, _mz: manzanas, _plaza: PLAZA, _foto(o, b) { camara.position.set(...o); camara.lookAt(...b); camara.clearViewOffset(); camara.updateProjectionMatrix(); camara.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; renderer.render(escena, camara); }, _tapas: tapas, _J: JUEGOS, _pegar: m => pegarALaPared(m),
+    _escena: escena, _camara: camara, _mz: manzanas, _plaza: PLAZA, _alturas: alturas, _foto(o, b) { camara.position.set(...o); camara.lookAt(...b); camara.clearViewOffset(); camara.updateProjectionMatrix(); camara.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; renderer.render(escena, camara); }, _tapas: tapas, _J: JUEGOS, _pegar: m => pegarALaPared(m),
     _rayo(o, d) { const r = new T.Raycaster(new T.Vector3(...o), new T.Vector3(...d).normalize()); const h = r.intersectObject(escena, true).filter(x => x.object.isMesh)[0]; return h ? [h.point.x, h.point.y, h.point.z, h.distance] : null; },
     _j(id) { return JUEGOS.find(m => m.id === id)?.j; },
     irPlaza() { if (listo) irPlaza(); },
