@@ -160,7 +160,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha dl { margin-top: auto; padding-top: 18px; }
 
 /* v58: de cerca, el cartel invita a abrir la ficha */
-.cartel.cerca::after { content: '· Ver ficha'; font-weight: 800; }
 .cartel.exploracion { --sobre: var(--azul, #003e55); }
 
 /* v60: en la ficha el texto llega hasta el final del ancho (sin cortar antes), sin dejar palabras sueltas */

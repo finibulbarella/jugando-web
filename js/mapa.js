@@ -116,7 +116,7 @@
             const v = idx[t + e] * 3;
             afuera = Math.max(afuera, Math.abs(pos[v]), Math.abs(pos[v + 2])); abajo = Math.min(abajo, pos[v + 1]);
           }
-          if (!(abajo > 0.5 && afuera > FACHADA + 0.012 && afuera < FACHADA + 0.9)) k.push(idx[t], idx[t + 1], idx[t + 2]);
+          if (!(abajo > 0.5 && afuera > FACHADA + 0.06 && afuera < FACHADA + 0.9)) k.push(idx[t], idx[t + 1], idx[t + 2]);
         }
         idx = Uint32Array.from(k);
       }
@@ -156,13 +156,15 @@
     escena.updateMatrixWorld(true);
     const v = new T.Vector3();
     escena.traverse(o => {
-      if (!o.isMesh || !o.material.color || o.material.color.getHexString() !== PUERTA.slice(1) || !o.geometry.index) return;
+      /* puertas y también ventanas (vidrio y marco) de la planta baja: detrás del juego queda la pared lisa */
+      const col = o.isMesh && o.material.color ? o.material.color.getHexString() : '';
+      if (!o.isMesh || ![PUERTA.slice(1), '8fb4c4', 'cbc5ba'].includes(col) || !o.geometry.index) return;
       const P = o.geometry.attributes.position, I = o.geometry.index, k = [];
       for (let t = 0; t < I.count; t += 3) {
         const q = new T.Vector3();
         for (let e = 0; e < 3; e++) q.add(v.fromBufferAttribute(P, I.getX(t + e)).applyMatrix4(o.matrixWorld));
         q.multiplyScalar(1 / 3);
-        if (q.distanceTo(c) >= radio) k.push(I.getX(t), I.getX(t + 1), I.getX(t + 2));
+        if (q.distanceTo(c) >= radio || (col === 'cbc5ba' && q.y < 0.4) || q.y > 2.2) k.push(I.getX(t), I.getX(t + 1), I.getX(t + 2));
       }
       if (k.length !== I.count) o.geometry.setIndex(k);
     });
@@ -519,7 +521,7 @@
     const estrecho = vertical() && m.angosto;
     const desvio = estrecho ? m.angosto[0] : m.giro + (vertical() && m.ancho > 3 ? 0.35 : 0);
     const ancho = m.ancho * Math.cos(desvio) + 0.8 * Math.sin(desvio);
-    const aire = conFicha ? 1.12 : vertical() ? 1.05 : W < 1000 ? 1.3 : 1.12;
+    const aire = conFicha ? 1.12 : vertical() ? 1.05 : W < 1000 ? 1.3 : 1.34;
     /* con la ficha abajo, el juego tiene que entrar en el tercio de arriba */
     const altoLibre = conFicha && fichaAbajo() ? 0.27 : 1;
     const pared = !['vereda', 'borde', 'raya', 'medio'].includes(m.donde);
