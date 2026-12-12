@@ -1133,3 +1133,6 @@ section#juego .fila__cuerpo > .dos > div > p { max-width: none !important; text-
 /* v73 — mito abierto un poco más ancho: el texto entra en 3 líneas parejas */
 .anillo__t.abierta { width: clamp(300px, 36vw, 540px) !important; margin-left: calc(clamp(300px, 36vw, 540px) / -2) !important; }
 .anillo__t.abierta .anillo__saber { max-width: none !important; }
+
+/* v75: el texto de los colores más ancho, para que cada renglón entre entero */
+@media (min-width: 761px) { .color-panel__texto { max-width: 46em; } }
