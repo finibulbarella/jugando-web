@@ -1091,52 +1091,30 @@ p, li, figcaption { text-wrap: balance !important; }
 #juego .fila__cuerpo > .tres.cifras > div:nth-child(3) { --k2: var(--naranja); }
 #juego .fila__cuerpo > .tres.cifras > div { color: var(--azul); }
 
-/* v64: tipologías — la tarjeta abierta ordena la información: a la izquierda la pieza y el nombre,
-   a la derecha la frase, qué propone y la lista de sus juegos, uno por renglón */
-@media (min-width: 761px) {
-  .tipo.abierto { flex-grow: 3.2; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); align-items: center; }
-  .tipo.abierto .tipo__boton { height: 100%; align-content: center; }
-  .tipo.abierto .tipo__cuerpo { padding: clamp(22px, 2.4vw, 36px) clamp(22px, 2.4vw, 36px) clamp(22px, 2.4vw, 36px) 0; justify-content: center; gap: 12px; }
-  .tipo.abierto .tipo__lema { white-space: normal !important; text-wrap: balance; font: 800 clamp(1.3rem, 1.7vw, 1.65rem)/1.2 var(--texto) !important; }
-}
-.tipo__cuerpo > p:not(.tipo__lema) { font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.45 var(--texto); margin: 0; }
-.tipo__juegos { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 18px !important; margin: 6px 0 0 !important; padding: 0; }
-.tipo__juegos .nombre-juego { font: 800 clamp(1rem, 1.15vw, 1.1rem)/1.2 var(--texto) !important; padding: 8px 0 !important; min-height: 40px; }
-.tipo__juegos .nombre-juego:hover { text-decoration: underline 2px; text-underline-offset: 5px; }
 section#juego .fila__cuerpo :is(.dos, .cuatro, .tres):not(.cifras) > div > :is(h4, h5, p, ul, ul li) { color: var(--t, var(--crema)) !important; }
 section#juego .fila__cuerpo > .tres.cifras > div > p:not(.cifra) { color: var(--azul) !important; }
 section#juego .fila__cuerpo > .tres.cifras > div > p.cifra { color: var(--k2) !important; }
-.tipo__cuerpo > p:not(.tipo__lema) { font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.45 var(--texto) !important; }
-@media (min-width: 761px) { .tipo.abierto .tipo__boton { padding-top: 0 !important; padding-bottom: 0 !important; } }
-@media (min-width: 761px) { .tipo.abierto .tipo__nombre { font-size: clamp(1.7rem, 2.3vw, 2.3rem) !important; } .tipo.abierto .tipo__boton { gap: 6px; } }
 
 /* v66 — Juego libre / Actividad dirigida: listas en regular */
 section#juego .fila__cuerpo > .dos > div > ul li { font-weight: 400 !important; }
 
-/* v67 — tipologías: al abrir una tarjeta nada cambia de tamaño ni de lugar.
-   La pieza y el nombre quedan iguales y a la misma altura que en las otras tarjetas;
-   la info se suma a la derecha en una columna de ancho fijo. */
+/* v68 — tipologías: al abrir, la info aparece abajo. Sin la frase repetida:
+   la bajada ("Juegos para…") es lo principal y debajo la lista de juegos en 1 o 2 líneas,
+   en regular; al pasar el mouse el nombre se pone más gordito. */
+.tipo__lema { display: none !important; }
+.tipo__cuerpo { gap: 6px !important; }
+.tipo__cuerpo > p:not(.tipo__lema) { font: 800 clamp(1.1rem, 1.4vw, 1.35rem)/1.25 var(--texto) !important; text-wrap: balance; margin: 0; }
+.tipo__juegos { display: flex !important; flex-wrap: wrap; gap: 0 22px !important; margin: 4px 0 0 !important; padding: 0; list-style: none; }
+.tipo__juegos .nombre-juego { font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.2 var(--texto) !important; padding: 6px 0 !important; min-height: 36px; text-decoration: none !important; }
+.tipo__juegos .nombre-juego:hover, .tipo__juegos .nombre-juego:focus-visible { font-weight: 800 !important; }
 @media (min-width: 761px) {
-  .tipos { --info: clamp(300px, 26vw, 420px); }
-  .tipo { flex: 1 1 0 !important; }
-  .tipo.abierto {
-    flex: 0 0 calc((100% - 3 * clamp(10px, 1.4vw, 20px) - var(--info)) / 4 + var(--info)) !important;
-    display: grid; grid-template-columns: minmax(0, 1fr) var(--info); align-items: stretch;
-  }
-  .tipo__nombre, .tipo.abierto .tipo__nombre { font-size: clamp(1.5rem, 2.15vw, 2.4rem) !important; }
-  .tipo__forma, .tipo__3d { width: min(190px, 76%); }
-  .tipo.abierto .tipo__boton { height: auto; align-content: center; gap: clamp(4px, 1.3svh, 12px);
-    padding-block: clamp(8px, 1.8svh, 28px) clamp(8px, 1.8svh, 24px) !important; }
-  .tipo.abierto .tipo__cuerpo { padding: clamp(20px, 2.2vw, 32px) clamp(22px, 2.2vw, 32px) clamp(20px, 2.2vw, 32px) 0; justify-content: center; gap: 10px; }
-  .tipo.abierto .tipo__lema { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.2 var(--texto) !important; }
+  .tipo.abierto .tipo__cuerpo { align-items: center; text-align: center; }
+  .tipo.abierto .tipo__juegos { justify-content: center; gap: 0 18px !important; }
 }
 @media (min-width: 761px) {
-  .tipo__boton { flex: 1 1 auto !important; align-content: center !important; }
-  .tipo.abierto { column-gap: clamp(16px, 1.8vw, 28px); }
-  .tipo.abierto .tipo__boton { height: 100%; padding-inline: 12px 0 !important; }
+  .tipo.abierto { flex-grow: 2.4; }
+  .tipo.abierto .tipo__cuerpo { padding-inline: clamp(16px, 1.6vw, 28px) !important; }
 }
-@media (min-width: 761px) {
-  .tipo > h3 { flex: 1 1 auto; display: flex; margin: 0; }
-  .tipo > h3 > .tipo__boton { height: auto; }
-}
-@media (min-width: 761px) { .tipo__forma, .tipo__3d { width: clamp(120px, 10vw, 190px) !important; } }
+/* listas de 5 juegos: siempre 3 + 2, nunca uno solo abajo */
+@media (min-width: 761px) { .tipo__juegos:has(li:nth-child(5)) { display: grid !important; grid-template-columns: repeat(3, auto); justify-content: center; } }
+@media (min-width: 761px) { .tipo.abierto { flex-grow: 2.1; } }
