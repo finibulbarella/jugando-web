@@ -213,6 +213,7 @@
       const alto = new T.Group();
       alto.position.copy(centroDe(clave));
       const edificios = armarBloque({ ...d.b[M.obj], edificio: true });
+      if (clave === PLAZA.b) recortar(edificios, PLAZA.x1, PLAZA.z1);
       medirAlturas(clave, edificios);
       alto.add(edificios);
       /* el borde de la categoría: una franja de color sobre el cordón */
@@ -250,6 +251,85 @@
       manzanas[clave] = { alto, edificios };
     }
     escena.updateMatrixWorld(true);
+    plaza();
+  }
+  /* ---------- la plaza (Ayacucho y Perón) ----------
+     En la esquina de afuera de la manzana de Sensorial, donde no hay juegos: se sacan las casas de ese pedazo
+     (x < x1 y z < z1, desde el centro de la manzana) y se pone el modelo de Rhino (tools/plaza.py), a escala 1:2
+     como los juegos. Su terreno mide 12 x 10 m: los muros quedan contra las casas y la reja da a las dos calles. */
+  const PLAZA = { b: 'sensorial', x1: -FACHADA + 10, z1: -FACHADA + 12, nombre: 'La plaza', tipo: 'plaza', plaza: true,
+    /* se la mira desde la esquina (lado 2 del recorrido), en diagonal; de cerca, nunca a menos de MAS_CERCA */
+    s: 2 * Q + B + ARCO / 2, ancho: 14, alto: 3 };
+  /* corta las casas por esas dos rectas: se queda lo que está afuera del rectángulo */
+  function recortar(casas, x1, z1) {
+    const corte = (pol, eje, valor, signo) => {
+      const out = [];
+      for (let i = 0; i < pol.length; i++) {
+        const a = pol[i], b = pol[(i + 1) % pol.length];
+        const da = (a[eje] - valor) * signo, db = (b[eje] - valor) * signo;
+        if (da >= 0) out.push(a);
+        if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); out.push(a.map((v, k) => v + (b[k] - v) * t)); }
+      }
+      return out;
+    };
+    casas.traverse(o => {
+      if (!o.isMesh) return;
+      const P = o.geometry.attributes.position, I = o.geometry.index, nuevos = [];
+      let toca = false;
+      for (let t = 0; t < I.count; t += 3) {
+        const tri = [0, 1, 2].map(e => { const v = I.getX(t + e); return [P.getX(v), P.getY(v), P.getZ(v)]; });
+        if (tri.every(v => v[0] >= x1 - 1e-4 || v[2] >= z1 - 1e-4) && !tri.some(v => v[0] < x1 - 1e-4 && v[2] < z1 - 1e-4)) { nuevos.push(tri); continue; }
+        toca = true;
+        /* lo que queda: la parte con x >= x1, y la parte con x < x1 y z >= z1 */
+        for (const pol of [corte(tri, 0, x1, 1), corte(corte(tri, 0, x1, -1), 2, z1, 1)]) {
+          for (let k = 1; k + 1 < pol.length; k++) nuevos.push([pol[0], pol[k], pol[k + 1]]);
+        }
+      }
+      if (!toca) return;
+      const pos = new Float32Array(nuevos.length * 9);
+      nuevos.forEach((tri, i) => tri.forEach((v, e) => pos.set(v, i * 9 + e * 3)));
+      const geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+      geo.setIndex(new T.BufferAttribute(Uint32Array.from({ length: nuevos.length * 3 }, (_, i) => i), 1));
+      geo.computeVertexNormals();
+      o.geometry.dispose(); o.geometry = geo;
+    });
+  }
+  async function plaza() {
+    const M = manzanas[PLAZA.b];
+    /* donde se cortaron las casas: medianeras lisas, del alto de la casa de al lado, metro por metro */
+    const mapa = alturas[PLAZA.b], celda = v => entre(Math.floor(v + CELDAS / 2), 0, CELDAS - 1);
+    const medianera = new T.MeshStandardMaterial({ color: '#e3d3bb', roughness: 0.95, flatShading: true, side: T.DoubleSide });
+    const lado = (largo, alto, x, z, giro) => {
+      const p = new T.Mesh(new T.PlaneGeometry(largo, alto), medianera);
+      p.position.set(x, ACERA + alto / 2, z); p.rotation.y = giro; p.castShadow = p.receiveShadow = true;
+      M.alto.add(p);
+    };
+    for (let z = -FACHADA; z < PLAZA.z1 - 1e-3; z += 1) {
+      const z2 = Math.min(z + 1, PLAZA.z1), h = mapa[celda(PLAZA.x1 + 0.5) * CELDAS + celda((z + z2) / 2)];
+      if (h > ACERA + 0.3) lado(z2 - z, h - ACERA, PLAZA.x1 + 0.003, (z + z2) / 2, Math.PI / 2);
+    }
+    for (let x = -FACHADA; x < PLAZA.x1 - 1e-3; x += 1) {
+      const x2 = Math.min(x + 1, PLAZA.x1), h = mapa[celda((x + x2) / 2) * CELDAS + celda(PLAZA.z1 + 0.5)];
+      if (h > ACERA + 0.3) lado(x2 - x, h - ACERA, (x + x2) / 2, PLAZA.z1 + 0.003, 0);
+    }
+    /* el piso de la plaza va al nivel de la vereda */
+    const piso = new T.Mesh(new T.PlaneGeometry(PLAZA.x1 + FACHADA, PLAZA.z1 + FACHADA), new T.MeshStandardMaterial({ color: '#cfcfcb', roughness: 0.95 }));
+    piso.rotation.x = -Math.PI / 2; piso.position.set((PLAZA.x1 - FACHADA) / 2, ACERA - 0.004, (PLAZA.z1 - FACHADA) / 2); piso.receiveShadow = true;
+    M.alto.add(piso);
+    const r = await fetch('assets/plaza.json?v=1');
+    if (!r.ok) return;
+    const modelo = armarBloque(await r.json());
+    /* en el Rhino la esquina abierta está en (24, 20) m: a escala 1:2 queda en (12, -10) y va a la esquina de la manzana */
+    modelo.rotation.y = Math.PI / 2;
+    modelo.position.set(-FACHADA + 10, ACERA, -FACHADA + 12);
+    M.alto.add(modelo);
+    PLAZA.modelo = modelo;
+    escena.updateMatrixWorld(true);
+    PLAZA.caja = new T.Box3().setFromObject(modelo);
+    PLAZA.centro = PLAZA.caja.getCenter(new T.Vector3()).setY(ACERA);
+    renderer.shadowMap.needsUpdate = true;
+    pedirCuadro();
   }
   /* la altura de las casas, metro por metro (cada manzana tiene la suya) */
   const CELDAS = 48, alturas = {};
@@ -283,7 +363,7 @@
   /* cuánto hay que subir la mirada para que ninguna casa de enfrente tape lo que estás viendo */
   function cuantoSubir(blanco, giro, pitch, dist) {
     const m = activo(), puntos = [blanco];
-    if (m) {
+    if (m && !m.plaza) {
       const costado = aMundo((m.lado + MANZANAS[m.tipo].vuelta) % 4, 1, 0, 0);
       for (const k of [-0.45, 0, 0.45]) {
         const q = m.centro.clone().addScaledVector(costado, k * m.ancho);
@@ -508,10 +588,12 @@
   const fichaAbajo = () => W <= 960;
 
   const aca = () => JUEGOS.filter(m => m.b === vista.b);
+  /* donde frena el recorrido: los juegos de la manzana y, en la de Sensorial, la plaza */
+  const paradas = () => (vista.b === PLAZA.b && PLAZA.modelo ? [...aca(), PLAZA] : aca());
   function activo() {
     if (vista.z < 0.8) return null;
     let mejor = null, d = 1e9;
-    for (const m of aca()) {
+    for (const m of paradas()) {
       const dif = Math.abs(envolver(m.s - vista.s, P));
       if (dif < m.ancho / 2 + 1.5 && dif < d) { d = dif; mejor = m; }
     }
@@ -523,6 +605,8 @@
     const libre = conFicha && !fichaAbajo() ? W - PANEL : W;
     const th = tv * libre / H;
     if (!m) return { dist: Math.max(6.5 / (2 * th), 15), desvio: 0, altura: 0.9, picado: 17, fondo: 0 };
+    /* la plaza entera, de arriba y en diagonal, mirando desde la esquina hacia su centro */
+    if (m.plaza) return { dist: Math.max(15 * 1.1 / (2 * th), 13 / (2 * tv)), desvio: 0, altura: 1, picado: 34, fondo: -7 };
     const estrecho = vertical() && m.angosto;
     const desvio = estrecho ? m.angosto[0] : m.giro + (vertical() && m.ancho > 3 ? 0.35 : 0);
     const ancho = m.ancho * Math.cos(desvio) + 0.8 * Math.sin(desvio);
@@ -628,6 +712,14 @@
 
   /* ---------- carteles ---------- */
   function rotulos() {
+    /* la plaza tiene su cartel: de lejos te lleva a ella; ahí, a lo que aporta (más abajo en la página) */
+    PLAZA.cartel = document.createElement('button');
+    PLAZA.cartel.type = 'button';
+    PLAZA.cartel.className = 'cartel plaza';
+    PLAZA.cartel.textContent = PLAZA.nombre;
+    PLAZA.cartel.hidden = true;
+    PLAZA.cartel.addEventListener('click', () => (activo() === PLAZA ? document.querySelector('#plaza')?.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }) : irPlaza()));
+    $('#carteles').append(PLAZA.cartel);
     for (const m of JUEGOS) {
       m.cartel = document.createElement('button');
       m.cartel.type = 'button';
@@ -715,6 +807,18 @@
       }
     } else acomodarCarteles(items, H < 600 || W < 700 ? 20 : 40);
     acomodarCarteles(puntos, 12);
+    if (PLAZA.cartel) {
+      const c = PLAZA.cartel, ahi = nivel === 'juego' && cercaDe === PLAZA;
+      c.hidden = conFicha || !PLAZA.centro || (nivel === 'juego' && !ahi) || (viaje && viaje.hacia === PLAZA);
+      if (!c.hidden) {
+        const pie = aPantalla(PLAZA.centro.clone().setY(PLAZA.alto + 0.4));
+        const w = c.offsetWidth, h = c.offsetHeight;
+        if (!pie.delante || pie.x < -20 || pie.x > W + 20 || pie.y < -20 || pie.y > H + 20) c.hidden = true;
+        else c.style.transform = `translate(${entre(pie.x - w / 2, 8, W - w - 8)}px, ${entre(pie.y - h - 6, 8, H - h - barra)}px)`;
+        c.textContent = ahi ? 'La plaza: qué aporta' : PLAZA.nombre;
+        c.setAttribute('aria-label', ahi ? 'Qué aporta la plaza' : 'Ir a la plaza');
+      }
+    }
     for (const o of [...items, ...puntos]) {
       const { m, pie, x, y, w, h } = o;
       (puntos.includes(o) ? m.punto : m.cartel).style.transform = `translate(${x}px, ${y}px)`;
@@ -777,7 +881,7 @@
     renderer.render(escena, camara);
     etiquetar();
     const m = activo();
-    if (m && !viaje) m.j.demo();
+    if (m && m.j && !viaje) m.j.demo();
     if (sigue) pedirCuadro(); else antes = 0;
   }
 
@@ -800,6 +904,11 @@
     if (!ficha.hidden) cerrar();
     cargar(m);
     viajar({ s: m.s, g: giroDe(m.s), z: 1, b: m.b, hacia: m });
+  }
+  function irPlaza() {
+    if (!ficha.hidden) cerrar();
+    if (!PLAZA.modelo) return;
+    viajar({ s: PLAZA.s, g: giroDe(PLAZA.s), z: 1, b: PLAZA.b, hacia: PLAZA });
   }
   const derecho = () => Math.round(vista.g / CUARTO) * CUARTO;
   function irManzana(b) {
@@ -912,7 +1021,7 @@
     if (Math.abs(u) > B - 3) s = (u * dir > 0 ? k + dir : k) * Q - dir * (B - 4);
     /* el primer juego que haya en ese tramo gana: frenar justo enfrente */
     let juego = null, d = Math.max(PASO, (s - desde) * dir) + 5;
-    for (const m of aca()) {
+    for (const m of paradas()) {
       const dif = envolver(m.s - desde, P) * dir;
       if (dif > 0.6 && dif <= d) { d = dif; juego = m; }
     }
@@ -933,7 +1042,7 @@
   function zoomA(z, x, y) {
     viaje = null;
     const antes = vista.z;
-    z = entre(z, 0, 1.35);
+    z = entre(z, 0, activo() === PLAZA || (viaje && viaje.hacia === PLAZA) ? 1.12 : 1.35);
     if (z > antes && antes < MZ * 0.5) {
       const b = manzanaEn(x, y);
       if (b) vista.b = b;
@@ -941,7 +1050,7 @@
     if (z > antes && antes <= MZ + 0.04) {
       let juego = null, d = 1e9;
       const dedo = enBarrio(x, y);
-      for (const m of aca()) {
+      for (const m of paradas()) {
         const p = aPantalla(m.centro), dif = Math.hypot(p.x - dedo.x, p.y - dedo.y);
         if (dif < d) { d = dif; juego = m; }
       }
@@ -1009,6 +1118,11 @@
       } else {
         libre.yaw -= ddx * 0.006; libre.pitch += ddy * 0.005;
       }
+      /* en la plaza se gira un poco, siempre desde las calles: nunca por detrás de las casas ni muy de cerca */
+      if (activo() === PLAZA) {
+        libre.yaw = entre(libre.yaw, -0.6, 0.6); libre.pitch = entre(libre.pitch, -0.22, 0.45);
+        libre.px = entre(libre.px, -3, 3); libre.pz = entre(libre.pz, -3, 3);
+      }
       renderer.shadowMap.needsUpdate = true; pedirCuadro(); return;
     }
     if (g.modo === 'pieza') {
@@ -1066,7 +1180,8 @@
       else if (vista.z < 0.8) {
         /* tocar un juego te lleva a él, desde cualquier distancia; tocar una manzana te acerca a ella */
         const m = juegoEn(e.clientX, e.clientY) || juegoCerca(e.clientX, e.clientY), b = manzanaEn(e.clientX, e.clientY);
-        if (m) ir(m); else if (b) irManzana(b);
+        apuntar(e.clientX, e.clientY);
+        if (m) ir(m); else if (PLAZA.caja && rayo.ray.intersectsBox(PLAZA.caja)) irPlaza(); else if (b) irManzana(b);
       } else {
         /* de cerca, tocar el juego (donde no hay una pieza que se mueva) abre su ficha */
         const m = juegoEn(e.clientX, e.clientY);
@@ -1109,7 +1224,7 @@
   });
   lienzo.addEventListener('keydown', e => {
     const m = activo();
-    if ((e.key === 'Enter' || e.key === ' ') && m && Object.keys(m.j.piezas).length) {
+    if ((e.key === 'Enter' || e.key === ' ') && m && m.j && Object.keys(m.j.piezas).length) {
       const l = Object.values(m.j.piezas);
       e.preventDefault(); m.turno = ((m.turno ?? -1) + 1) % l.length; m.j.tocar(l[m.turno]);
     }
@@ -1125,9 +1240,10 @@
   /* desde la lista de juegos de la página */
   let listo = false, pedido = null;
   window.barrio = {
-    _escena: escena, _camara: camara, _mz: manzanas, _tapas: tapas, _J: JUEGOS, _pegar: m => pegarALaPared(m),
+    _escena: escena, _camara: camara, _mz: manzanas, _plaza: PLAZA, _foto(o, b) { camara.position.set(...o); camara.lookAt(...b); camara.clearViewOffset(); camara.updateProjectionMatrix(); camara.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; renderer.render(escena, camara); }, _tapas: tapas, _J: JUEGOS, _pegar: m => pegarALaPared(m),
     _rayo(o, d) { const r = new T.Raycaster(new T.Vector3(...o), new T.Vector3(...d).normalize()); const h = r.intersectObject(escena, true).filter(x => x.object.isMesh)[0]; return h ? [h.point.x, h.point.y, h.point.z, h.distance] : null; },
     _j(id) { return JUEGOS.find(m => m.id === id)?.j; },
+    irPlaza() { if (listo) irPlaza(); },
     ir(id) { const m = JUEGOS.find(j => j.id === id); if (!m) { const f = TODOS.find(j => j.id === id); if (f) abrir(f); return; } if (listo) ir(m); else pedido = m; }
   };
   function aLaVista() {
