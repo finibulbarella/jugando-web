@@ -811,7 +811,7 @@
     ficha.querySelector('h3').textContent = m.nombre;
     ficha.querySelector('.ficha__como').textContent = m.como;
     ficha.querySelector('.ficha__aporta').textContent = m.aporta;
-    ficha.querySelectorAll('[data-d]').forEach(d => { d.textContent = m[d.dataset.d]; });
+    ficha.querySelectorAll('[data-d]').forEach(d => { d.textContent = m[d.dataset.d]; if (/ o en /.test(d.textContent)) d.innerHTML = d.textContent.replace(' o en ', ' o<br>en '); });
     const render = ficha.querySelector('.ficha__render');
     render.src = 'assets/fichas/' + m.id + '.webp'; render.alt = m.nombre + ' instalado en una vereda del barrio';
     render.style.objectPosition = (ENCUADRE[m.id] ?? 50) + '% 50%';
