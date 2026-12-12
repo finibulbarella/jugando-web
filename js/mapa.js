@@ -326,6 +326,8 @@
         o.material = o.material.clone();
         Object.assign(o.material, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
       });
+      /* rayas que Fini pidió sacar */
+      if (m.sinLineas && m.j.partes && m.j.partes.lineas) m.j.partes.lineas.visible = false;
       if (m.id === 'segui') m.j.raiz.add(copasSegui(m.j));
       pegarALaPared(m);
       m.nube = puntosDe(m.j, false);
