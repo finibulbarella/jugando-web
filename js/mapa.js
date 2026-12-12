@@ -428,7 +428,7 @@
       const juego = raiz.children.filter(o => !partes.includes(o));
       const menor = menorHueco(enRaiz(juego));
       if (isFinite(menor)) {
-        const mover = 0.03 - menor;
+        const mover = 0.006 - menor;
         raiz.position.addScaledVector(n, mover);
         raiz.updateMatrixWorld(true);
         m.f += mover;
@@ -443,14 +443,6 @@
       if (t.min.x > der + AIRE) j.partes.tipo.position.x -= t.min.x - der - AIRE;
       else if (t.max.x < izq - AIRE) j.partes.tipo.position.x += izq - AIRE - t.max.x;
       j.partes.tipo.updateMatrixWorld(true);
-    }
-    /* las rayas pintadas en la pared van sobre la pared, no flotando delante */
-    if (m.donde === 'pared' && j.partes && j.partes.lineas) {
-      const c = enRaiz([j.partes.lineas]);
-      if (c.max.y - c.min.y > 0.05) {
-        const menor = menorHueco(c);
-        if (isFinite(menor) && menor > 0.004) { j.partes.lineas.position.z -= menor - 0.003; j.partes.lineas.updateMatrixWorld(true); }
-      }
     }
     for (const k of ['placa', 'tipo']) {
       const g = j.partes && j.partes[k]; if (!g) continue;
