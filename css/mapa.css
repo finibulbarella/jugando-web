@@ -191,3 +191,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha__pasos > div:nth-child(3) .ficha__num { color: var(--rosa, #ff004f); }
 /* v82: la frase de la plaza en una sola línea (mapa.js la achica si no entra) */
 .ficha.plaza .ficha__frase { white-space: nowrap; }
+/* v83: ficha de la plaza. Los íconos de las tipologías a la derecha, antes de la cruz; los números arrancan a la misma altura que su título */
+.ficha.plaza .ficha__tipos { order: 2; margin-left: auto; }
+.ficha.plaza .ficha__pasos > div { align-items: start; }
+.ficha.plaza .ficha__num { line-height: 1; margin-top: .06em; width: 1.3em; min-width: 0; }
