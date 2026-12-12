@@ -164,3 +164,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* v60: en la ficha el texto llega hasta el final del ancho (sin cortar antes), sin dejar palabras sueltas */
 .ficha p { text-wrap: pretty !important; max-width: none !important; }
+.ficha dd { font-weight: 400 !important; }
