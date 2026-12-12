@@ -189,3 +189,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha__pasos > div:nth-child(1) .ficha__num { color: var(--naranja, #ff3d00); }
 .ficha__pasos > div:nth-child(2) .ficha__num { color: var(--violeta, #6e44ff); }
 .ficha__pasos > div:nth-child(3) .ficha__num { color: var(--rosa, #ff004f); }
+/* v82: la frase de la plaza en una sola línea (mapa.js la achica si no entra) */
+.ficha.plaza .ficha__frase { white-space: nowrap; }

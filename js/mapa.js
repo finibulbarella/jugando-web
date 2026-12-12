@@ -254,14 +254,17 @@
     plaza();
   }
   /* ---------- la plaza (Ayacucho y Perón) ----------
-     De frente, a la derecha: en la esquina de adelante de la manzana de Ingenio, donde no hay juegos. Se sacan
-     las casas de ese pedazo (x > x1 y z > z1, desde el centro de la manzana) y se pone el modelo de Rhino (tools/plaza.py), a escala 1:2
+     De frente, a la derecha: la manzana de Sensorial (adelante a la derecha), en su esquina de adelante que da al cruce del medio,
+     lejos de sus dos juegos (¿Me escuchás? en la otra esquina, Toca toca atrás). Las cuentas se hacen en el "marco de la plaza"
+     (q = p girado un cuarto de vuelta, así esa esquina queda en +x +z): se sacan las casas de ese pedazo (qx > x1 y qz > z1) y se pone el modelo de Rhino (tools/plaza.py), a escala 1:2
      como los juegos. Su terreno mide 12 x 10 m: los muros quedan contra las casas y la reja da a las dos calles. */
-  const PLAZA = { id: 'plaza', b: 'ingenio', x1: FACHADA - 10, z1: FACHADA - 12, nombre: 'La plaza', tipo: 'plaza', plaza: true,
-    /* se la mira desde la esquina (lado 0 del recorrido), en diagonal */
-    s: B + ARCO / 2, ancho: 14, alto: 3,
+  const PLAZA = { id: 'plaza', b: 'sensorial', x1: FACHADA - 10, z1: FACHADA - 12, nombre: 'La plaza', tipo: 'plaza', plaza: true,
+    /* se la mira desde la esquina (entre los lados 3 y 0 del recorrido), en diagonal */
+    s: 3 * Q + B + ARCO / 2, ancho: 14, alto: 3,
     como: 'En la calle, cada tipología aparece por separado. En la manzana de Ayacucho y Perón las cuatro se unen y forman la plaza: el nodo del sistema.',
     aporta: 'Nace una plaza con las cuatro tipologías juntas. Suma al sistema, no lo reemplaza.' };
+  /* del marco de la manzana (p) al de la plaza (q) y vuelta: un cuarto de vuelta, el mismo giro que el grupo 'marco' de plaza() */
+  const aQ = v => [v[2], v[1], -v[0]], aP = q => [-q[2], q[1], q[0]];
   /* corta las casas por esas dos rectas: se queda lo que está afuera del rectángulo */
   function recortar(casas, x1, z1) {
     const corte = (pol, eje, valor, signo) => {
@@ -279,12 +282,12 @@
       const P = o.geometry.attributes.position, I = o.geometry.index, nuevos = [];
       let toca = false;
       for (let t = 0; t < I.count; t += 3) {
-        const tri = [0, 1, 2].map(e => { const v = I.getX(t + e); return [P.getX(v), P.getY(v), P.getZ(v)]; });
-        if (!tri.some(v => v[0] > x1 + 1e-4 && v[2] > z1 + 1e-4)) { nuevos.push(tri); continue; }
+        const tri = [0, 1, 2].map(e => { const v = I.getX(t + e); return aQ([P.getX(v), P.getY(v), P.getZ(v)]); });
+        if (!tri.some(v => v[0] > x1 + 1e-4 && v[2] > z1 + 1e-4)) { nuevos.push(tri.map(aP)); continue; }
         toca = true;
         /* lo que queda: la parte con x <= x1, y la parte con x > x1 y z <= z1 */
         for (const pol of [corte(tri, 0, x1, -1), corte(corte(tri, 0, x1, 1), 2, z1, -1)]) {
-          for (let k = 1; k + 1 < pol.length; k++) nuevos.push([pol[0], pol[k], pol[k + 1]]);
+          for (let k = 1; k + 1 < pol.length; k++) nuevos.push([pol[0], pol[k], pol[k + 1]].map(aP));
         }
       }
       if (!toca) return;
@@ -301,24 +304,27 @@
     const M = manzanas[PLAZA.b];
     /* donde se cortaron las casas: medianeras lisas, del alto de la casa de al lado, metro por metro */
     const mapa = alturas[PLAZA.b], celda = v => entre(Math.floor(v + CELDAS / 2), 0, CELDAS - 1);
+    /* todo lo de la plaza va en un grupo girado: adentro se trabaja en el marco q (la esquina en +x +z) */
+    const marco = new T.Group(); marco.rotation.y = -Math.PI / 2; M.alto.add(marco);
+    const altoEn = (qx, qz) => { const [x, , z] = aP([qx, 0, qz]); return mapa[celda(x) * CELDAS + celda(z)]; };
     const medianera = new T.MeshStandardMaterial({ color: '#e3d3bb', roughness: 0.95, flatShading: true, side: T.DoubleSide });
     const lado = (largo, alto, x, z, giro) => {
       const p = new T.Mesh(new T.PlaneGeometry(largo, alto), medianera);
       p.position.set(x, ACERA + alto / 2, z); p.rotation.y = giro; p.castShadow = p.receiveShadow = true;
-      M.alto.add(p);
+      marco.add(p);
     };
     for (let z = PLAZA.z1; z < FACHADA - 1e-3; z += 1) {
-      const z2 = Math.min(z + 1, FACHADA), h = mapa[celda(PLAZA.x1 - 0.5) * CELDAS + celda((z + z2) / 2)];
+      const z2 = Math.min(z + 1, FACHADA), h = altoEn(PLAZA.x1 - 0.5, (z + z2) / 2);
       if (h > ACERA + 0.3) lado(z2 - z, h - ACERA, PLAZA.x1 - 0.003, (z + z2) / 2, Math.PI / 2);
     }
     for (let x = PLAZA.x1; x < FACHADA - 1e-3; x += 1) {
-      const x2 = Math.min(x + 1, FACHADA), h = mapa[celda((x + x2) / 2) * CELDAS + celda(PLAZA.z1 - 0.5)];
+      const x2 = Math.min(x + 1, FACHADA), h = altoEn((x + x2) / 2, PLAZA.z1 - 0.5);
       if (h > ACERA + 0.3) lado(x2 - x, h - ACERA, (x + x2) / 2, PLAZA.z1 - 0.003, 0);
     }
     /* el piso de la plaza va al nivel de la vereda */
     const piso = new T.Mesh(new T.PlaneGeometry(FACHADA - PLAZA.x1, FACHADA - PLAZA.z1), new T.MeshStandardMaterial({ color: '#cfcfcb', roughness: 0.95 }));
     piso.rotation.x = -Math.PI / 2; piso.position.set((PLAZA.x1 + FACHADA) / 2, ACERA - 0.004, (PLAZA.z1 + FACHADA) / 2); piso.receiveShadow = true;
-    M.alto.add(piso);
+    marco.add(piso);
     const r = await fetch('assets/plaza.json?v=4');
     if (!r.ok) return;
     const datos = await r.json(), modelo = armarBloque(datos);
@@ -341,7 +347,7 @@
     /* en el Rhino la esquina abierta está en (24, 20) m: a escala 1:2 queda en (12, -10) y va a la esquina de la manzana */
     modelo.rotation.y = -Math.PI / 2;
     modelo.position.set(FACHADA - 10, ACERA, FACHADA - 12);
-    M.alto.add(modelo);
+    marco.add(modelo);
     PLAZA.modelo = modelo;
     escena.updateMatrixWorld(true);
     PLAZA.caja = new T.Box3().setFromObject(modelo);
@@ -961,13 +967,17 @@
     ficha.querySelector('h3').textContent = m.nombre;
     ficha.querySelector('.ficha__como').textContent = m.como;
     /* en la plaza, dos niveles: la frase en negrita y la explicación en regular, más chica */
-    if (m.plaza) ficha.querySelector('.ficha__como').innerHTML = m.como.replace('. ', '.<span class="ficha__bajada"> ') + '</span>';
+    if (m.plaza) ficha.querySelector('.ficha__como').innerHTML = '<span class="ficha__frase">' + m.como.replace('. ', '.</span><span class="ficha__bajada"> ') + '</span>';
     ficha.querySelector('.ficha__aporta').textContent = m.aporta;
     if (!m.plaza) ficha.querySelectorAll('[data-d]').forEach(d => { d.textContent = m[d.dataset.d]; if (/ o en /.test(d.textContent)) d.innerHTML = d.textContent.replace(' o en ', ' o<br>en '); });
     const render = ficha.querySelector('.ficha__render');
     render.src = 'assets/fichas/' + m.id + '.webp'; render.alt = m.plaza ? 'Render de la plaza de Ayacucho y Perón, con los juegos de las cuatro tipologías' : m.nombre + ' instalado en una vereda del barrio';
     render.style.objectPosition = (ENCUADRE[m.id] ?? 50) + '% 50%';
     ficha.hidden = false;
+    /* la frase de la plaza va en una línea: si la letra instalada es más ancha, se achica un poco hasta que entre */
+    const frase = ficha.querySelector('.ficha__frase');
+    if (frase) { frase.style.fontSize = ''; const como = ficha.querySelector('.ficha__como'); let k = 1;
+      while (getComputedStyle(frase).whiteSpace === 'nowrap' && frase.getBoundingClientRect().width > como.clientWidth && k > 0.8) { k -= 0.02; frase.style.fontSize = k + 'em'; } }
     PANEL = ficha.offsetWidth + 32;
     ficha.querySelector('.ficha__rueda').scrollTop = 0;
     ficha.querySelector('.ficha__cerrar').focus({ preventScroll: true });

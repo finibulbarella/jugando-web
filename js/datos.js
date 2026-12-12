@@ -5,8 +5,8 @@
 const MANZANAS = {
   exploracion: { cx: -25, cz: -25, vuelta: 0, color: '#ff3d00', obj: 'M11' },
   fisico: { cx: 25, cz: -75, vuelta: 0, color: '#ffc721', obj: 'M22' },
-  ingenio: { cx: 25, cz: -25, vuelta: 0, color: '#00c4ff', obj: 'M31' },
-  sensorial: { cx: -25, cz: -75, vuelta: 0, color: '#6e44ff', obj: 'M02' }
+  ingenio: { cx: -25, cz: -75, vuelta: 0, color: '#00c4ff', obj: 'M31' },
+  sensorial: { cx: 25, cz: -25, vuelta: 0, color: '#6e44ff', obj: 'M02' }
 };
 const TODOS = [
   {"id":"va-y-viene","nombre":"Va y viene","tipo":"exploracion","juntos":"Individual o en conjunto","dinamica":"Movimiento","estructura":"Libre","como":"Deslizar las argollas, explorar cambios de altura y dirección.","aporta":"Pone en juego la coordinación entre la mirada y las manos, el control de los movimientos y la exploración de alturas y direcciones."},
